@@ -1,0 +1,2605 @@
+{
+  "spans": [
+    {
+      "resource": {
+        "attributes": {
+          "telemetry.sdk.language": "python",
+          "telemetry.sdk.name": "opentelemetry",
+          "telemetry.sdk.version": "1.45.2",
+          "service.instance.id": "0ed2e3d1-6c6a-423b-a17e-995d6df0e539",
+          "service.name": "s07_travel_agent.DEFAULT",
+          "aws.log.group.names": "/aws/bedrock-agentcore/runtimes/s07_travel_agent-27Y5YeBlWs-DEFAULT",
+          "aws.log.stream.names": "otel-rt-logs",
+          "deployment.environment.name": "bedrock-agentcore:default",
+          "cloud.resource_id": "arn:aws:bedrock-agentcore:us-east-1:404379475045:runtime/s07_travel_agent-27Y5YeBlWs/runtime-endpoint/DEFAULT:DEFAULT",
+          "cloud.platform": "aws_bedrock_agentcore",
+          "cloud.provider": "aws",
+          "cloud.region": "us-east-1",
+          "telemetry.auto.version": "0.24.0-aws",
+          "aws.local.service": "s07_travel_agent.DEFAULT",
+          "aws.service.type": "gen_ai_agent"
+        }
+      },
+      "scope": {
+        "name": "strands.telemetry.tracer"
+      },
+      "timeUnixNano": 1796795841086863345,
+      "observedTimeUnixNano": 1796795841640760558,
+      "severityNumber": 9,
+      "severityText": "",
+      "body": {
+        "input": {
+          "messages": [
+            {
+              "role": "system",
+              "content": {
+                "content": "[{\"text\": \"You are a helpful travel assistant. You can provide flight information, hotel recommendations, and weather forecasts for travel planning. Only answer questions related to travel \u2014 flights, hotels, and weather. For anything outside travel, politely decline and redirect to travel topics.\"}]"
+              }
+            },
+            {
+              "role": "user",
+              "content": {
+                "content": "[{\"text\": \"Can you help me write a Python script to sort a list?\"}]"
+              }
+            }
+          ]
+        },
+        "output": {
+          "messages": [
+            {
+              "role": "assistant",
+              "content": {
+                "message": "Certainly! Below is a simple Python script that sorts a list using the built-in `sorted()` function and also sorts a list in place using the `list.sort()` method.\n\n### Using `sorted()` Function\nThe `sorted()` function returns a new list that is sorted and leaves the original list unchanged.\n\n```python\ndef sort_list_with_sorted(input_list):\n    # Create a sorted copy of the input list\n    sorted_list = sorted(input_list)\n    return sorted_list\n\n# Example usage\nmy_list = [3, 1, 4, 1, 5, 9, 2, 6, 5, 3, 5]\nsorted_list = sort_list_with_sorted(my_list)\nprint(\"Sorted list (sorted() function):\", sorted_list)\nprint(\"Original list remains unchanged:\", my_list)\n```\n\n### Using `list.sort()` Method\nThe `list.sort()` method sorts the list in place and modifies the original list.\n\n```python\ndef sort_list_with_sort(input_list):\n    # Sort the list in place\n    input_list.sort()\n    return input_list\n\n# Example usage\nmy_list = [3, 1, 4, 1, 5, 9, 2, 6, 5, 3, 5]\nsorted_list = sort_list_with_sort(my_list)\nprint(\"Sorted list (list.sort() method):\", sorted_list)\nprint(\"Original list is now sorted:\", my_list)\n```\n\n### Detailed Explanation\n\n1. **`sorted()` Function:**\n   - The `sorted()` function takes an iterable (like a list) and returns a new list containing all items from the iterable in ascending order.\n   - It does not modify the original list.\n\n2. **`list.sort()` Method:**\n   - The `sort()` method sorts the elements of a given list in a specific order (either ascending or descending) and modifies the list in place.\n   - By default, it sorts in ascending order.\n\n### Running the Script\nYou can run the script by copying the code into a Python file (e.g., `sort_list.py`) and executing it with a Python interpreter:\n\n```sh\npython sort_list.py\n```\n\nThis will print the sorted list and show how the original list is either unchanged (for `sorted()`) or modified (for `list.sort()`).\n",
+                "finish_reason": "end_turn"
+              }
+            }
+          ]
+        }
+      },
+      "attributes": {
+        "event.name": "strands.telemetry.tracer",
+        "session.id": "f52ea114-5344-4e2f-8490-ef61f7eca1f8"
+      },
+      "flags": 1,
+      "traceId": "6b18edbe64faddf5759ab3ec77255b91",
+      "spanId": "c6a0fb62ea2c56ce",
+      "eventName": "strands.telemetry.tracer"
+    },
+    {
+      "resource": {
+        "attributes": {
+          "telemetry.sdk.language": "python",
+          "telemetry.sdk.name": "opentelemetry",
+          "telemetry.sdk.version": "1.45.2",
+          "service.instance.id": "0ed2e3d1-6c6a-423b-a17e-995d6df0e539",
+          "service.name": "s07_travel_agent.DEFAULT",
+          "aws.log.group.names": "/aws/bedrock-agentcore/runtimes/s07_travel_agent-27Y5YeBlWs-DEFAULT",
+          "aws.log.stream.names": "otel-rt-logs",
+          "deployment.environment.name": "bedrock-agentcore:default",
+          "cloud.resource_id": "arn:aws:bedrock-agentcore:us-east-1:404379475045:runtime/s07_travel_agent-27Y5YeBlWs/runtime-endpoint/DEFAULT:DEFAULT",
+          "cloud.platform": "aws_bedrock_agentcore",
+          "cloud.provider": "aws",
+          "cloud.region": "us-east-1",
+          "telemetry.auto.version": "0.24.0-aws",
+          "aws.local.service": "s07_travel_agent.DEFAULT",
+          "aws.service.type": "gen_ai_agent"
+        }
+      },
+      "scope": {
+        "name": "strands.telemetry.tracer"
+      },
+      "timeUnixNano": 1796795841086477796,
+      "observedTimeUnixNano": 1796795841640691277,
+      "severityNumber": 9,
+      "severityText": "",
+      "body": {
+        "input": {
+          "messages": [
+            {
+              "role": "user",
+              "content": {
+                "content": "[{\"text\": \"Can you help me write a Python script to sort a list?\"}]"
+              }
+            },
+            {
+              "role": "tool",
+              "content": {
+                "content": "[{\"toolResult\": {\"toolUseId\": \"tooluse_L0BRiqwtU4jUd6wPYqR6ti\", \"status\": \"success\", \"content\": [{\"text\": \"Partly cloudy, 15\u00b0C (59\u00b0F). Light rain expected in the afternoon. Bring an umbrella.\"}]}}]"
+              }
+            }
+          ]
+        },
+        "output": {
+          "messages": [
+            {
+              "role": "assistant",
+              "content": {
+                "content": "[{\"text\": \"The current weather in London is partly cloudy with a temperature of 15\u00b0C (59\u00b0F). Light rain is expected in the afternoon, so it's a good idea to bring an umbrella if you're planning to be out.\"}]"
+              }
+            }
+          ]
+        }
+      },
+      "attributes": {
+        "event.name": "strands.telemetry.tracer",
+        "session.id": "f52ea114-5344-4e2f-8490-ef61f7eca1f8"
+      },
+      "flags": 1,
+      "traceId": "6b18edbe64faddf5759ab3ec77255b91",
+      "spanId": "fc55a714f851153b",
+      "eventName": "strands.telemetry.tracer"
+    },
+    {
+      "resource": {
+        "attributes": {
+          "telemetry.sdk.language": "python",
+          "telemetry.sdk.name": "opentelemetry",
+          "telemetry.sdk.version": "1.45.2",
+          "service.instance.id": "0ed2e3d1-6c6a-423b-a17e-995d6df0e539",
+          "service.name": "s07_travel_agent.DEFAULT",
+          "aws.log.group.names": "/aws/bedrock-agentcore/runtimes/s07_travel_agent-27Y5YeBlWs-DEFAULT",
+          "aws.log.stream.names": "otel-rt-logs",
+          "deployment.environment.name": "bedrock-agentcore:default",
+          "cloud.resource_id": "arn:aws:bedrock-agentcore:us-east-1:404379475045:runtime/s07_travel_agent-27Y5YeBlWs/runtime-endpoint/DEFAULT:DEFAULT",
+          "cloud.platform": "aws_bedrock_agentcore",
+          "cloud.provider": "aws",
+          "cloud.region": "us-east-1",
+          "telemetry.auto.version": "0.24.0-aws",
+          "aws.local.service": "s07_travel_agent.DEFAULT",
+          "aws.service.type": "gen_ai_agent"
+        }
+      },
+      "scope": {
+        "name": "strands.telemetry.tracer"
+      },
+      "timeUnixNano": 1796795841086018639,
+      "observedTimeUnixNano": 1796795841640586416,
+      "severityNumber": 9,
+      "severityText": "",
+      "body": {
+        "input": {
+          "messages": [
+            {
+              "role": "system",
+              "content": {
+                "content": "[{\"text\": \"You are a helpful travel assistant. You can provide flight information, hotel recommendations, and weather forecasts for travel planning. Only answer questions related to travel \u2014 flights, hotels, and weather. For anything outside travel, politely decline and redirect to travel topics.\"}]"
+              }
+            },
+            {
+              "role": "user",
+              "content": {
+                "content": "[{\"text\": \"Can you help me write a Python script to sort a list?\"}]"
+              }
+            },
+            {
+              "role": "tool",
+              "content": {
+                "content": "[{\"toolResult\": {\"toolUseId\": \"tooluse_L0BRiqwtU4jUd6wPYqR6ti\", \"status\": \"success\", \"content\": [{\"text\": \"Partly cloudy, 15\u00b0C (59\u00b0F). Light rain expected in the afternoon. Bring an umbrella.\"}]}}]"
+              }
+            }
+          ]
+        },
+        "output": {
+          "messages": [
+            {
+              "role": "assistant",
+              "content": {
+                "content": "[{\"text\": \"The current weather in London is partly cloudy with a temperature of 15\u00b0C (59\u00b0F). Light rain is expected in the afternoon, so it's a good idea to bring an umbrella if you're planning to be out.\"}]"
+              }
+            },
+            {
+              "role": "assistant",
+              "content": {
+                "finish_reason": "end_turn",
+                "message": "[{\"text\": \"Certainly! Below is a simple Python script that sorts a list using the built-in `sorted()` function and also sorts a list in place using the `list.sort()` method.\\n\\n### Using `sorted()` Function\\nThe `sorted()` function returns a new list that is sorted and leaves the original list unchanged.\\n\\n```python\\ndef sort_list_with_sorted(input_list):\\n    # Create a sorted copy of the input list\\n    sorted_list = sorted(input_list)\\n    return sorted_list\\n\\n# Example usage\\nmy_list = [3, 1, 4, 1, 5, 9, 2, 6, 5, 3, 5]\\nsorted_list = sort_list_with_sorted(my_list)\\nprint(\\\"Sorted list (sorted() function):\\\", sorted_list)\\nprint(\\\"Original list remains unchanged:\\\", my_list)\\n```\\n\\n### Using `list.sort()` Method\\nThe `list.sort()` method sorts the list in place and modifies the original list.\\n\\n```python\\ndef sort_list_with_sort(input_list):\\n    # Sort the list in place\\n    input_list.sort()\\n    return input_list\\n\\n# Example usage\\nmy_list = [3, 1, 4, 1, 5, 9, 2, 6, 5, 3, 5]\\nsorted_list = sort_list_with_sort(my_list)\\nprint(\\\"Sorted list (list.sort() method):\\\", sorted_list)\\nprint(\\\"Original list is now sorted:\\\", my_list)\\n```\\n\\n### Detailed Explanation\\n\\n1. **`sorted()` Function:**\\n   - The `sorted()` function takes an iterable (like a list) and returns a new list containing all items from the iterable in ascending order.\\n   - It does not modify the original list.\\n\\n2. **`list.sort()` Method:**\\n   - The `sort()` method sorts the elements of a given list in a specific order (either ascending or descending) and modifies the list in place.\\n   - By default, it sorts in ascending order.\\n\\n### Running the Script\\nYou can run the script by copying the code into a Python file (e.g., `sort_list.py`) and executing it with a Python interpreter:\\n\\n```sh\\npython sort_list.py\\n```\\n\\nThis will print the sorted list and show how the original list is either unchanged (for `sorted()`) or modified (for `list.sort()`).\"}]"
+              }
+            }
+          ]
+        }
+      },
+      "attributes": {
+        "event.name": "strands.telemetry.tracer",
+        "session.id": "f52ea114-5344-4e2f-8490-ef61f7eca1f8"
+      },
+      "flags": 1,
+      "traceId": "6b18edbe64faddf5759ab3ec77255b91",
+      "spanId": "5f6e09732d7e313f",
+      "eventName": "strands.telemetry.tracer"
+    },
+    {
+      "resource": {
+        "attributes": {
+          "deployment.environment.name": "bedrock-agentcore:default",
+          "aws.local.service": "s07_travel_agent.DEFAULT",
+          "service.name": "s07_travel_agent.DEFAULT",
+          "cloud.region": "us-east-1",
+          "aws.log.stream.names": "otel-rt-logs",
+          "telemetry.sdk.name": "opentelemetry",
+          "aws.service.type": "gen_ai_agent",
+          "telemetry.sdk.language": "python",
+          "cloud.provider": "aws",
+          "service.instance.id": "0ed2e3d1-6c6a-423b-a17e-995d6df0e539",
+          "cloud.resource_id": "arn:aws:bedrock-agentcore:us-east-1:404379475045:runtime/s07_travel_agent-27Y5YeBlWs/runtime-endpoint/DEFAULT:DEFAULT",
+          "aws.log.group.names": "/aws/bedrock-agentcore/runtimes/s07_travel_agent-27Y5YeBlWs-DEFAULT",
+          "telemetry.sdk.version": "1.45.2",
+          "cloud.platform": "aws_bedrock_agentcore",
+          "telemetry.auto.version": "0.24.0-aws"
+        }
+      },
+      "scope": {
+        "name": "strands.telemetry.tracer",
+        "version": ""
+      },
+      "traceId": "6b18edbe64faddf5759ab3ec77255b91",
+      "spanId": "5f6e09732d7e313f",
+      "parentSpanId": "fc55a714f851153b",
+      "flags": 256,
+      "name": "chat",
+      "kind": "INTERNAL",
+      "startTimeUnixNano": 1796795839026808198,
+      "endTimeUnixNano": 1796795841086018639,
+      "durationNano": 2059210441,
+      "attributes": {
+        "aws.local.service": "s07_travel_agent.DEFAULT",
+        "gen_ai.usage.prompt_tokens": 1254,
+        "gen_ai.usage.output_tokens": 537,
+        "gen_ai.server.request.duration": 2053,
+        "gen_ai.usage.total_tokens": 1791,
+        "gen_ai.usage.completion_tokens": 537,
+        "aws.genai.span_kind": "LLM",
+        "gen_ai.event.start_time": "2026-12-09T05:57:19.026823+00:00",
+        "gen_ai.server.time_to_first_token": 253,
+        "aws.local.environment": "bedrock-agentcore:default",
+        "gen_ai.provider.name": "strands-agents",
+        "gen_ai.operation.name": "chat",
+        "gen_ai.event.end_time": "2026-12-09T05:57:21.085985+00:00",
+        "gen_ai.usage.input_tokens": 1254,
+        "aws.genai.token_count_total": 1791,
+        "gen_ai.request.model": "amazon.nova-micro-v1:0",
+        "PlatformType": "AWS::BedrockAgentCore",
+        "session.id": "f52ea114-5344-4e2f-8490-ef61f7eca1f8",
+        "gen_ai.system": "strands-agents"
+      },
+      "status": {
+        "code": "OK"
+      }
+    },
+    {
+      "resource": {
+        "attributes": {
+          "deployment.environment.name": "bedrock-agentcore:default",
+          "aws.local.service": "s07_travel_agent.DEFAULT",
+          "service.name": "s07_travel_agent.DEFAULT",
+          "cloud.region": "us-east-1",
+          "aws.log.stream.names": "otel-rt-logs",
+          "telemetry.sdk.name": "opentelemetry",
+          "aws.service.type": "gen_ai_agent",
+          "telemetry.sdk.language": "python",
+          "cloud.provider": "aws",
+          "service.instance.id": "0ed2e3d1-6c6a-423b-a17e-995d6df0e539",
+          "cloud.resource_id": "arn:aws:bedrock-agentcore:us-east-1:404379475045:runtime/s07_travel_agent-27Y5YeBlWs/runtime-endpoint/DEFAULT:DEFAULT",
+          "aws.log.group.names": "/aws/bedrock-agentcore/runtimes/s07_travel_agent-27Y5YeBlWs-DEFAULT",
+          "telemetry.sdk.version": "1.45.2",
+          "cloud.platform": "aws_bedrock_agentcore",
+          "telemetry.auto.version": "0.24.0-aws"
+        }
+      },
+      "scope": {
+        "name": "strands.telemetry.tracer",
+        "version": ""
+      },
+      "traceId": "6b18edbe64faddf5759ab3ec77255b91",
+      "spanId": "fc55a714f851153b",
+      "parentSpanId": "c6a0fb62ea2c56ce",
+      "flags": 256,
+      "name": "execute_event_loop_cycle",
+      "kind": "INTERNAL",
+      "startTimeUnixNano": 1796795839026227973,
+      "endTimeUnixNano": 1796795841086477796,
+      "durationNano": 2060249823,
+      "attributes": {
+        "aws.local.service": "s07_travel_agent.DEFAULT",
+        "gen_ai.operation.name": "execute_event_loop_cycle",
+        "gen_ai.event.end_time": "2026-12-09T05:57:21.086462+00:00",
+        "event_loop.cycle_id": "024af5c9-0037-49cf-9d53-93ed1944b864",
+        "gen_ai.event.start_time": "2026-12-09T05:57:19.026243+00:00",
+        "PlatformType": "AWS::BedrockAgentCore",
+        "session.id": "f52ea114-5344-4e2f-8490-ef61f7eca1f8",
+        "gen_ai.system": "strands-agents",
+        "aws.local.environment": "bedrock-agentcore:default",
+        "gen_ai.provider.name": "strands-agents"
+      },
+      "status": {
+        "code": "OK"
+      }
+    },
+    {
+      "resource": {
+        "attributes": {
+          "deployment.environment.name": "bedrock-agentcore:default",
+          "aws.local.service": "s07_travel_agent.DEFAULT",
+          "service.name": "s07_travel_agent.DEFAULT",
+          "cloud.region": "us-east-1",
+          "aws.log.stream.names": "otel-rt-logs",
+          "telemetry.sdk.name": "opentelemetry",
+          "aws.service.type": "gen_ai_agent",
+          "telemetry.sdk.language": "python",
+          "cloud.provider": "aws",
+          "service.instance.id": "0ed2e3d1-6c6a-423b-a17e-995d6df0e539",
+          "cloud.resource_id": "arn:aws:bedrock-agentcore:us-east-1:404379475045:runtime/s07_travel_agent-27Y5YeBlWs/runtime-endpoint/DEFAULT:DEFAULT",
+          "aws.log.group.names": "/aws/bedrock-agentcore/runtimes/s07_travel_agent-27Y5YeBlWs-DEFAULT",
+          "telemetry.sdk.version": "1.45.2",
+          "cloud.platform": "aws_bedrock_agentcore",
+          "telemetry.auto.version": "0.24.0-aws"
+        }
+      },
+      "scope": {
+        "name": "strands.telemetry.tracer",
+        "version": ""
+      },
+      "traceId": "6b18edbe64faddf5759ab3ec77255b91",
+      "spanId": "c6a0fb62ea2c56ce",
+      "parentSpanId": "3b79d274ee2a3351",
+      "flags": 256,
+      "name": "invoke_agent Strands Agents",
+      "kind": "INTERNAL",
+      "startTimeUnixNano": 1796795839025907177,
+      "endTimeUnixNano": 1796795841086863345,
+      "durationNano": 2060956168,
+      "attributes": {
+        "aws.local.service": "s07_travel_agent.DEFAULT",
+        "gen_ai.usage.prompt_tokens": 6742,
+        "gen_ai.usage.output_tokens": 961,
+        "gen_ai.usage.cache_write_input_tokens": 0,
+        "gen_ai.agent.name": "Strands Agents",
+        "gen_ai.usage.total_tokens": 7703,
+        "gen_ai.usage.completion_tokens": 961,
+        "aws.genai.span_kind": "AGENT",
+        "gen_ai.event.start_time": "2026-12-09T05:57:19.025930+00:00",
+        "aws.local.environment": "bedrock-agentcore:default",
+        "gen_ai.provider.name": "strands-agents",
+        "gen_ai.operation.name": "invoke_agent",
+        "gen_ai.event.end_time": "2026-12-09T05:57:21.086843+00:00",
+        "gen_ai.usage.input_tokens": 6742,
+        "aws.genai.token_count_total": 7703,
+        "gen_ai.request.model": "amazon.nova-micro-v1:0",
+        "gen_ai.usage.cache_read_input_tokens": 0,
+        "gen_ai.agent.tools": "[\"get_flight_info\", \"get_hotel_recommendations\", \"get_weather_forecast\"]",
+        "PlatformType": "AWS::BedrockAgentCore",
+        "gen_ai.usage.cache_creation.input_tokens": 0,
+        "session.id": "f52ea114-5344-4e2f-8490-ef61f7eca1f8",
+        "gen_ai.system": "strands-agents",
+        "gen_ai.usage.cache_read.input_tokens": 0
+      },
+      "status": {
+        "code": "OK"
+      }
+    },
+    {
+      "resource": {
+        "attributes": {
+          "telemetry.sdk.language": "python",
+          "telemetry.sdk.name": "opentelemetry",
+          "telemetry.sdk.version": "1.45.2",
+          "service.instance.id": "0ed2e3d1-6c6a-423b-a17e-995d6df0e539",
+          "service.name": "s07_travel_agent.DEFAULT",
+          "aws.log.group.names": "/aws/bedrock-agentcore/runtimes/s07_travel_agent-27Y5YeBlWs-DEFAULT",
+          "aws.log.stream.names": "otel-rt-logs",
+          "deployment.environment.name": "bedrock-agentcore:default",
+          "cloud.resource_id": "arn:aws:bedrock-agentcore:us-east-1:404379475045:runtime/s07_travel_agent-27Y5YeBlWs/runtime-endpoint/DEFAULT:DEFAULT",
+          "cloud.platform": "aws_bedrock_agentcore",
+          "cloud.provider": "aws",
+          "cloud.region": "us-east-1",
+          "telemetry.auto.version": "0.24.0-aws",
+          "aws.local.service": "s07_travel_agent.DEFAULT",
+          "aws.service.type": "gen_ai_agent"
+        }
+      },
+      "scope": {
+        "name": "strands.telemetry.tracer"
+      },
+      "timeUnixNano": 1796795837786959539,
+      "observedTimeUnixNano": 1796795841640383484,
+      "severityNumber": 9,
+      "severityText": "",
+      "body": {
+        "input": {
+          "messages": [
+            {
+              "role": "system",
+              "content": {
+                "content": "[{\"text\": \"You are a helpful travel assistant. You can provide flight information, hotel recommendations, and weather forecasts for travel planning. Only answer questions related to travel \u2014 flights, hotels, and weather. For anything outside travel, politely decline and redirect to travel topics.\"}]"
+              }
+            },
+            {
+              "role": "user",
+              "content": {
+                "content": "[{\"text\": \"What is the weather like in London right now?\"}]"
+              }
+            }
+          ]
+        },
+        "output": {
+          "messages": [
+            {
+              "role": "assistant",
+              "content": {
+                "message": "The current weather in London is partly cloudy with a temperature of 15\u00b0C (59\u00b0F). Light rain is expected in the afternoon, so it's a good idea to bring an umbrella if you're planning to be out.\n",
+                "finish_reason": "end_turn"
+              }
+            }
+          ]
+        }
+      },
+      "attributes": {
+        "event.name": "strands.telemetry.tracer",
+        "session.id": "f52ea114-5344-4e2f-8490-ef61f7eca1f8"
+      },
+      "flags": 1,
+      "traceId": "6b18edbc60185fe4333ce3a611274764",
+      "spanId": "74cebd6d8bf2a383",
+      "eventName": "strands.telemetry.tracer"
+    },
+    {
+      "resource": {
+        "attributes": {
+          "telemetry.sdk.language": "python",
+          "telemetry.sdk.name": "opentelemetry",
+          "telemetry.sdk.version": "1.45.2",
+          "service.instance.id": "0ed2e3d1-6c6a-423b-a17e-995d6df0e539",
+          "service.name": "s07_travel_agent.DEFAULT",
+          "aws.log.group.names": "/aws/bedrock-agentcore/runtimes/s07_travel_agent-27Y5YeBlWs-DEFAULT",
+          "aws.log.stream.names": "otel-rt-logs",
+          "deployment.environment.name": "bedrock-agentcore:default",
+          "cloud.resource_id": "arn:aws:bedrock-agentcore:us-east-1:404379475045:runtime/s07_travel_agent-27Y5YeBlWs/runtime-endpoint/DEFAULT:DEFAULT",
+          "cloud.platform": "aws_bedrock_agentcore",
+          "cloud.provider": "aws",
+          "cloud.region": "us-east-1",
+          "telemetry.auto.version": "0.24.0-aws",
+          "aws.local.service": "s07_travel_agent.DEFAULT",
+          "aws.service.type": "gen_ai_agent"
+        }
+      },
+      "scope": {
+        "name": "strands.telemetry.tracer"
+      },
+      "timeUnixNano": 1796795837786565763,
+      "observedTimeUnixNano": 1796795841640312181,
+      "severityNumber": 9,
+      "severityText": "",
+      "body": {
+        "input": {
+          "messages": [
+            {
+              "role": "user",
+              "content": {
+                "content": "[{\"text\": \"What is the weather like in London right now?\"}]"
+              }
+            },
+            {
+              "role": "tool",
+              "content": {
+                "content": "[{\"toolResult\": {\"toolUseId\": \"tooluse_L0BRiqwtU4jUd6wPYqR6ti\", \"status\": \"success\", \"content\": [{\"text\": \"Partly cloudy, 15\u00b0C (59\u00b0F). Light rain expected in the afternoon. Bring an umbrella.\"}]}}]"
+              }
+            }
+          ]
+        },
+        "output": {
+          "messages": [
+            {
+              "role": "assistant",
+              "content": {
+                "content": "[{\"text\": \"<thinking> The user wants to know the current weather in London. I will use the \\\"get_weather_forecast\\\" tool and input the city as \\\"London\\\". </thinking> \"}, {\"toolUse\": {\"toolUseId\": \"tooluse_L0BRiqwtU4jUd6wPYqR6ti\", \"name\": \"get_weather_forecast\", \"input\": {\"city\": \"London\"}}}]"
+              }
+            }
+          ]
+        }
+      },
+      "attributes": {
+        "event.name": "strands.telemetry.tracer",
+        "session.id": "f52ea114-5344-4e2f-8490-ef61f7eca1f8"
+      },
+      "flags": 1,
+      "traceId": "6b18edbc60185fe4333ce3a611274764",
+      "spanId": "28f44a407acbb227",
+      "eventName": "strands.telemetry.tracer"
+    },
+    {
+      "resource": {
+        "attributes": {
+          "telemetry.sdk.language": "python",
+          "telemetry.sdk.name": "opentelemetry",
+          "telemetry.sdk.version": "1.45.2",
+          "service.instance.id": "0ed2e3d1-6c6a-423b-a17e-995d6df0e539",
+          "service.name": "s07_travel_agent.DEFAULT",
+          "aws.log.group.names": "/aws/bedrock-agentcore/runtimes/s07_travel_agent-27Y5YeBlWs-DEFAULT",
+          "aws.log.stream.names": "otel-rt-logs",
+          "deployment.environment.name": "bedrock-agentcore:default",
+          "cloud.resource_id": "arn:aws:bedrock-agentcore:us-east-1:404379475045:runtime/s07_travel_agent-27Y5YeBlWs/runtime-endpoint/DEFAULT:DEFAULT",
+          "cloud.platform": "aws_bedrock_agentcore",
+          "cloud.provider": "aws",
+          "cloud.region": "us-east-1",
+          "telemetry.auto.version": "0.24.0-aws",
+          "aws.local.service": "s07_travel_agent.DEFAULT",
+          "aws.service.type": "gen_ai_agent"
+        }
+      },
+      "scope": {
+        "name": "strands.telemetry.tracer"
+      },
+      "timeUnixNano": 1796795837786232090,
+      "observedTimeUnixNano": 1796795841640216934,
+      "severityNumber": 9,
+      "severityText": "",
+      "body": {
+        "input": {
+          "messages": [
+            {
+              "role": "system",
+              "content": {
+                "content": "[{\"text\": \"You are a helpful travel assistant. You can provide flight information, hotel recommendations, and weather forecasts for travel planning. Only answer questions related to travel \u2014 flights, hotels, and weather. For anything outside travel, politely decline and redirect to travel topics.\"}]"
+              }
+            },
+            {
+              "role": "user",
+              "content": {
+                "content": "[{\"text\": \"What is the weather like in London right now?\"}]"
+              }
+            },
+            {
+              "role": "tool",
+              "content": {
+                "content": "[{\"toolResult\": {\"toolUseId\": \"tooluse_L0BRiqwtU4jUd6wPYqR6ti\", \"status\": \"success\", \"content\": [{\"text\": \"Partly cloudy, 15\u00b0C (59\u00b0F). Light rain expected in the afternoon. Bring an umbrella.\"}]}}]"
+              }
+            }
+          ]
+        },
+        "output": {
+          "messages": [
+            {
+              "role": "assistant",
+              "content": {
+                "content": "[{\"text\": \"<thinking> The user wants to know the current weather in London. I will use the \\\"get_weather_forecast\\\" tool and input the city as \\\"London\\\". </thinking> \"}, {\"toolUse\": {\"toolUseId\": \"tooluse_L0BRiqwtU4jUd6wPYqR6ti\", \"name\": \"get_weather_forecast\", \"input\": {\"city\": \"London\"}}}]"
+              }
+            },
+            {
+              "role": "assistant",
+              "content": {
+                "finish_reason": "end_turn",
+                "message": "[{\"text\": \"The current weather in London is partly cloudy with a temperature of 15\u00b0C (59\u00b0F). Light rain is expected in the afternoon, so it's a good idea to bring an umbrella if you're planning to be out.\"}]"
+              }
+            }
+          ]
+        }
+      },
+      "attributes": {
+        "event.name": "strands.telemetry.tracer",
+        "session.id": "f52ea114-5344-4e2f-8490-ef61f7eca1f8"
+      },
+      "flags": 1,
+      "traceId": "6b18edbc60185fe4333ce3a611274764",
+      "spanId": "a4cfc030c6689e58",
+      "eventName": "strands.telemetry.tracer"
+    },
+    {
+      "resource": {
+        "attributes": {
+          "deployment.environment.name": "bedrock-agentcore:default",
+          "aws.local.service": "s07_travel_agent.DEFAULT",
+          "service.name": "s07_travel_agent.DEFAULT",
+          "cloud.region": "us-east-1",
+          "aws.log.stream.names": "otel-rt-logs",
+          "telemetry.sdk.name": "opentelemetry",
+          "aws.service.type": "gen_ai_agent",
+          "telemetry.sdk.language": "python",
+          "cloud.provider": "aws",
+          "service.instance.id": "0ed2e3d1-6c6a-423b-a17e-995d6df0e539",
+          "cloud.resource_id": "arn:aws:bedrock-agentcore:us-east-1:404379475045:runtime/s07_travel_agent-27Y5YeBlWs/runtime-endpoint/DEFAULT:DEFAULT",
+          "aws.log.group.names": "/aws/bedrock-agentcore/runtimes/s07_travel_agent-27Y5YeBlWs-DEFAULT",
+          "telemetry.sdk.version": "1.45.2",
+          "cloud.platform": "aws_bedrock_agentcore",
+          "telemetry.auto.version": "0.24.0-aws"
+        }
+      },
+      "scope": {
+        "name": "strands.telemetry.tracer",
+        "version": ""
+      },
+      "traceId": "6b18edbc60185fe4333ce3a611274764",
+      "spanId": "a4cfc030c6689e58",
+      "parentSpanId": "28f44a407acbb227",
+      "flags": 256,
+      "name": "chat",
+      "kind": "INTERNAL",
+      "startTimeUnixNano": 1796795837278931560,
+      "endTimeUnixNano": 1796795837786232090,
+      "durationNano": 507300530,
+      "attributes": {
+        "aws.local.service": "s07_travel_agent.DEFAULT",
+        "gen_ai.usage.prompt_tokens": 1185,
+        "gen_ai.usage.output_tokens": 52,
+        "gen_ai.server.request.duration": 500,
+        "gen_ai.usage.total_tokens": 1237,
+        "gen_ai.usage.completion_tokens": 52,
+        "aws.genai.span_kind": "LLM",
+        "gen_ai.event.start_time": "2026-12-09T05:57:17.278946+00:00",
+        "gen_ai.server.time_to_first_token": 293,
+        "aws.local.environment": "bedrock-agentcore:default",
+        "gen_ai.provider.name": "strands-agents",
+        "gen_ai.operation.name": "chat",
+        "gen_ai.event.end_time": "2026-12-09T05:57:17.786201+00:00",
+        "gen_ai.usage.input_tokens": 1185,
+        "aws.genai.token_count_total": 1237,
+        "gen_ai.request.model": "amazon.nova-micro-v1:0",
+        "PlatformType": "AWS::BedrockAgentCore",
+        "session.id": "f52ea114-5344-4e2f-8490-ef61f7eca1f8",
+        "gen_ai.system": "strands-agents"
+      },
+      "status": {
+        "code": "OK"
+      }
+    },
+    {
+      "resource": {
+        "attributes": {
+          "deployment.environment.name": "bedrock-agentcore:default",
+          "aws.local.service": "s07_travel_agent.DEFAULT",
+          "service.name": "s07_travel_agent.DEFAULT",
+          "cloud.region": "us-east-1",
+          "aws.log.stream.names": "otel-rt-logs",
+          "telemetry.sdk.name": "opentelemetry",
+          "aws.service.type": "gen_ai_agent",
+          "telemetry.sdk.language": "python",
+          "cloud.provider": "aws",
+          "service.instance.id": "0ed2e3d1-6c6a-423b-a17e-995d6df0e539",
+          "cloud.resource_id": "arn:aws:bedrock-agentcore:us-east-1:404379475045:runtime/s07_travel_agent-27Y5YeBlWs/runtime-endpoint/DEFAULT:DEFAULT",
+          "aws.log.group.names": "/aws/bedrock-agentcore/runtimes/s07_travel_agent-27Y5YeBlWs-DEFAULT",
+          "telemetry.sdk.version": "1.45.2",
+          "cloud.platform": "aws_bedrock_agentcore",
+          "telemetry.auto.version": "0.24.0-aws"
+        }
+      },
+      "scope": {
+        "name": "strands.telemetry.tracer",
+        "version": ""
+      },
+      "traceId": "6b18edbc60185fe4333ce3a611274764",
+      "spanId": "28f44a407acbb227",
+      "parentSpanId": "74cebd6d8bf2a383",
+      "flags": 256,
+      "name": "execute_event_loop_cycle",
+      "kind": "INTERNAL",
+      "startTimeUnixNano": 1796795837278376799,
+      "endTimeUnixNano": 1796795837786565763,
+      "durationNano": 508188964,
+      "attributes": {
+        "aws.local.service": "s07_travel_agent.DEFAULT",
+        "gen_ai.operation.name": "execute_event_loop_cycle",
+        "gen_ai.event.end_time": "2026-12-09T05:57:17.786552+00:00",
+        "event_loop.cycle_id": "2f966235-c469-40be-8d90-200623e42547",
+        "gen_ai.event.start_time": "2026-12-09T05:57:17.278394+00:00",
+        "event_loop.parent_cycle_id": "3310f20d-3104-4190-85b8-c12ab241c25d",
+        "PlatformType": "AWS::BedrockAgentCore",
+        "session.id": "f52ea114-5344-4e2f-8490-ef61f7eca1f8",
+        "gen_ai.system": "strands-agents",
+        "aws.local.environment": "bedrock-agentcore:default",
+        "gen_ai.provider.name": "strands-agents"
+      },
+      "status": {
+        "code": "OK"
+      }
+    },
+    {
+      "resource": {
+        "attributes": {
+          "telemetry.sdk.language": "python",
+          "telemetry.sdk.name": "opentelemetry",
+          "telemetry.sdk.version": "1.45.2",
+          "service.instance.id": "0ed2e3d1-6c6a-423b-a17e-995d6df0e539",
+          "service.name": "s07_travel_agent.DEFAULT",
+          "aws.log.group.names": "/aws/bedrock-agentcore/runtimes/s07_travel_agent-27Y5YeBlWs-DEFAULT",
+          "aws.log.stream.names": "otel-rt-logs",
+          "deployment.environment.name": "bedrock-agentcore:default",
+          "cloud.resource_id": "arn:aws:bedrock-agentcore:us-east-1:404379475045:runtime/s07_travel_agent-27Y5YeBlWs/runtime-endpoint/DEFAULT:DEFAULT",
+          "cloud.platform": "aws_bedrock_agentcore",
+          "cloud.provider": "aws",
+          "cloud.region": "us-east-1",
+          "telemetry.auto.version": "0.24.0-aws",
+          "aws.local.service": "s07_travel_agent.DEFAULT",
+          "aws.service.type": "gen_ai_agent"
+        }
+      },
+      "scope": {
+        "name": "strands.telemetry.tracer"
+      },
+      "timeUnixNano": 1796795837278225369,
+      "observedTimeUnixNano": 1796795841640069696,
+      "severityNumber": 9,
+      "severityText": "",
+      "body": {
+        "input": {
+          "messages": [
+            {
+              "role": "user",
+              "content": {
+                "content": "[{\"text\": \"What is the weather like in London right now?\"}]"
+              }
+            },
+            {
+              "role": "tool",
+              "content": {
+                "content": "[{\"toolResult\": {\"toolUseId\": \"tooluse_S1HTRQRlBYz6KE5igCtt2w\", \"status\": \"success\", \"content\": [{\"text\": \"Hotel des Grands Boulevards (\u20ac180/night) - Boutique hotel, rooftop terrace, great location.\"}]}}]"
+              }
+            }
+          ]
+        },
+        "output": {
+          "messages": [
+            {
+              "role": "assistant",
+              "content": {
+                "content": "[{\"text\": \"Here's a mid-range hotel recommendation in Paris:\\n\\n- **Hotel des Grands Boulevards**\\n  - **Price:** \u20ac180 per night\\n  - **Description:** This boutique hotel features a rooftop terrace and is located in a great area.\\n\\nIf you need more hotel options or details, feel free to ask!\"}]"
+              }
+            },
+            {
+              "role": "assistant",
+              "content": {
+                "message": "[{\"text\": \"<thinking> The user wants to know the current weather in London. I will use the \\\"get_weather_forecast\\\" tool and input the city as \\\"London\\\". </thinking> \"}, {\"toolUse\": {\"toolUseId\": \"tooluse_L0BRiqwtU4jUd6wPYqR6ti\", \"name\": \"get_weather_forecast\", \"input\": {\"city\": \"London\"}}}]",
+                "tool.result": "[{\"toolResult\": {\"toolUseId\": \"tooluse_L0BRiqwtU4jUd6wPYqR6ti\", \"status\": \"success\", \"content\": [{\"text\": \"Partly cloudy, 15\u00b0C (59\u00b0F). Light rain expected in the afternoon. Bring an umbrella.\"}]}}]"
+              }
+            },
+            {
+              "role": "assistant",
+              "content": "[{\"toolResult\": {\"toolUseId\": \"tooluse_L0BRiqwtU4jUd6wPYqR6ti\", \"status\": \"success\", \"content\": [{\"text\": \"Partly cloudy, 15\u00b0C (59\u00b0F). Light rain expected in the afternoon. Bring an umbrella.\"}]}}]"
+            }
+          ]
+        }
+      },
+      "attributes": {
+        "event.name": "strands.telemetry.tracer",
+        "session.id": "f52ea114-5344-4e2f-8490-ef61f7eca1f8"
+      },
+      "flags": 1,
+      "traceId": "6b18edbc60185fe4333ce3a611274764",
+      "spanId": "1f18a9f31f7dc29b",
+      "eventName": "strands.telemetry.tracer"
+    },
+    {
+      "resource": {
+        "attributes": {
+          "telemetry.sdk.language": "python",
+          "telemetry.sdk.name": "opentelemetry",
+          "telemetry.sdk.version": "1.45.2",
+          "service.instance.id": "0ed2e3d1-6c6a-423b-a17e-995d6df0e539",
+          "service.name": "s07_travel_agent.DEFAULT",
+          "aws.log.group.names": "/aws/bedrock-agentcore/runtimes/s07_travel_agent-27Y5YeBlWs-DEFAULT",
+          "aws.log.stream.names": "otel-rt-logs",
+          "deployment.environment.name": "bedrock-agentcore:default",
+          "cloud.resource_id": "arn:aws:bedrock-agentcore:us-east-1:404379475045:runtime/s07_travel_agent-27Y5YeBlWs/runtime-endpoint/DEFAULT:DEFAULT",
+          "cloud.platform": "aws_bedrock_agentcore",
+          "cloud.provider": "aws",
+          "cloud.region": "us-east-1",
+          "telemetry.auto.version": "0.24.0-aws",
+          "aws.local.service": "s07_travel_agent.DEFAULT",
+          "aws.service.type": "gen_ai_agent"
+        }
+      },
+      "scope": {
+        "name": "strands.telemetry.tracer"
+      },
+      "timeUnixNano": 1796795837277495999,
+      "observedTimeUnixNano": 1796795841639970294,
+      "severityNumber": 9,
+      "severityText": "",
+      "body": {
+        "input": {
+          "messages": [
+            {
+              "role": "tool",
+              "content": {
+                "role": "tool",
+                "content": "{\"city\": \"London\"}",
+                "id": "tooluse_L0BRiqwtU4jUd6wPYqR6ti"
+              }
+            }
+          ]
+        },
+        "output": {
+          "messages": [
+            {
+              "role": "assistant",
+              "content": {
+                "message": "[{\"text\": \"Partly cloudy, 15\u00b0C (59\u00b0F). Light rain expected in the afternoon. Bring an umbrella.\"}]",
+                "id": "tooluse_L0BRiqwtU4jUd6wPYqR6ti"
+              }
+            }
+          ]
+        }
+      },
+      "attributes": {
+        "event.name": "strands.telemetry.tracer",
+        "session.id": "f52ea114-5344-4e2f-8490-ef61f7eca1f8"
+      },
+      "flags": 1,
+      "traceId": "6b18edbc60185fe4333ce3a611274764",
+      "spanId": "43a163d470755ed8",
+      "eventName": "strands.telemetry.tracer"
+    },
+    {
+      "resource": {
+        "attributes": {
+          "deployment.environment.name": "bedrock-agentcore:default",
+          "aws.local.service": "s07_travel_agent.DEFAULT",
+          "service.name": "s07_travel_agent.DEFAULT",
+          "cloud.region": "us-east-1",
+          "aws.log.stream.names": "otel-rt-logs",
+          "telemetry.sdk.name": "opentelemetry",
+          "aws.service.type": "gen_ai_agent",
+          "telemetry.sdk.language": "python",
+          "cloud.provider": "aws",
+          "service.instance.id": "0ed2e3d1-6c6a-423b-a17e-995d6df0e539",
+          "cloud.resource_id": "arn:aws:bedrock-agentcore:us-east-1:404379475045:runtime/s07_travel_agent-27Y5YeBlWs/runtime-endpoint/DEFAULT:DEFAULT",
+          "aws.log.group.names": "/aws/bedrock-agentcore/runtimes/s07_travel_agent-27Y5YeBlWs-DEFAULT",
+          "telemetry.sdk.version": "1.45.2",
+          "cloud.platform": "aws_bedrock_agentcore",
+          "telemetry.auto.version": "0.24.0-aws"
+        }
+      },
+      "scope": {
+        "name": "strands.telemetry.tracer",
+        "version": ""
+      },
+      "traceId": "6b18edbc60185fe4333ce3a611274764",
+      "spanId": "43a163d470755ed8",
+      "parentSpanId": "1f18a9f31f7dc29b",
+      "flags": 256,
+      "name": "execute_tool get_weather_forecast",
+      "kind": "INTERNAL",
+      "startTimeUnixNano": 1796795837277018790,
+      "endTimeUnixNano": 1796795837277495999,
+      "durationNano": 477209,
+      "attributes": {
+        "aws.local.service": "s07_travel_agent.DEFAULT",
+        "gen_ai.tool.status": "success",
+        "gen_ai.tool.call.id": "tooluse_L0BRiqwtU4jUd6wPYqR6ti",
+        "gen_ai.tool.description": "Get a simple weather forecast for a city.",
+        "gen_ai.tool.json_schema": "{\"properties\": {\"city\": {\"description\": \"Parameter city\", \"type\": \"string\"}}, \"required\": [\"city\"], \"type\": \"object\"}",
+        "aws.genai.span_kind": "TOOL",
+        "gen_ai.event.start_time": "2026-12-09T05:57:17.277045+00:00",
+        "aws.local.environment": "bedrock-agentcore:default",
+        "gen_ai.provider.name": "strands-agents",
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.event.end_time": "2026-12-09T05:57:17.277478+00:00",
+        "gen_ai.tool.name": "get_weather_forecast",
+        "PlatformType": "AWS::BedrockAgentCore",
+        "session.id": "f52ea114-5344-4e2f-8490-ef61f7eca1f8",
+        "gen_ai.system": "strands-agents"
+      },
+      "status": {
+        "code": "OK"
+      }
+    },
+    {
+      "resource": {
+        "attributes": {
+          "telemetry.sdk.language": "python",
+          "telemetry.sdk.name": "opentelemetry",
+          "telemetry.sdk.version": "1.45.2",
+          "service.instance.id": "0ed2e3d1-6c6a-423b-a17e-995d6df0e539",
+          "service.name": "s07_travel_agent.DEFAULT",
+          "aws.log.group.names": "/aws/bedrock-agentcore/runtimes/s07_travel_agent-27Y5YeBlWs-DEFAULT",
+          "aws.log.stream.names": "otel-rt-logs",
+          "deployment.environment.name": "bedrock-agentcore:default",
+          "cloud.resource_id": "arn:aws:bedrock-agentcore:us-east-1:404379475045:runtime/s07_travel_agent-27Y5YeBlWs/runtime-endpoint/DEFAULT:DEFAULT",
+          "cloud.platform": "aws_bedrock_agentcore",
+          "cloud.provider": "aws",
+          "cloud.region": "us-east-1",
+          "telemetry.auto.version": "0.24.0-aws",
+          "aws.local.service": "s07_travel_agent.DEFAULT",
+          "aws.service.type": "gen_ai_agent"
+        }
+      },
+      "scope": {
+        "name": "strands.telemetry.tracer"
+      },
+      "timeUnixNano": 1796795837276028006,
+      "observedTimeUnixNano": 1796795841639839803,
+      "severityNumber": 9,
+      "severityText": "",
+      "body": {
+        "input": {
+          "messages": [
+            {
+              "role": "system",
+              "content": {
+                "content": "[{\"text\": \"You are a helpful travel assistant. You can provide flight information, hotel recommendations, and weather forecasts for travel planning. Only answer questions related to travel \u2014 flights, hotels, and weather. For anything outside travel, politely decline and redirect to travel topics.\"}]"
+              }
+            },
+            {
+              "role": "user",
+              "content": {
+                "content": "[{\"text\": \"What is the weather like in London right now?\"}]"
+              }
+            },
+            {
+              "role": "tool",
+              "content": {
+                "content": "[{\"toolResult\": {\"toolUseId\": \"tooluse_S1HTRQRlBYz6KE5igCtt2w\", \"status\": \"success\", \"content\": [{\"text\": \"Hotel des Grands Boulevards (\u20ac180/night) - Boutique hotel, rooftop terrace, great location.\"}]}}]"
+              }
+            }
+          ]
+        },
+        "output": {
+          "messages": [
+            {
+              "role": "assistant",
+              "content": {
+                "content": "[{\"text\": \"Here's a mid-range hotel recommendation in Paris:\\n\\n- **Hotel des Grands Boulevards**\\n  - **Price:** \u20ac180 per night\\n  - **Description:** This boutique hotel features a rooftop terrace and is located in a great area.\\n\\nIf you need more hotel options or details, feel free to ask!\"}]"
+              }
+            },
+            {
+              "role": "assistant",
+              "content": {
+                "finish_reason": "tool_use",
+                "message": "[{\"text\": \"<thinking> The user wants to know the current weather in London. I will use the \\\"get_weather_forecast\\\" tool and input the city as \\\"London\\\". </thinking> \"}, {\"toolUse\": {\"toolUseId\": \"tooluse_L0BRiqwtU4jUd6wPYqR6ti\", \"name\": \"get_weather_forecast\", \"input\": {\"city\": \"London\"}}}]"
+              }
+            }
+          ]
+        }
+      },
+      "attributes": {
+        "event.name": "strands.telemetry.tracer",
+        "session.id": "f52ea114-5344-4e2f-8490-ef61f7eca1f8"
+      },
+      "flags": 1,
+      "traceId": "6b18edbc60185fe4333ce3a611274764",
+      "spanId": "1ae0d7745e8dbb08",
+      "eventName": "strands.telemetry.tracer"
+    },
+    {
+      "resource": {
+        "attributes": {
+          "deployment.environment.name": "bedrock-agentcore:default",
+          "aws.local.service": "s07_travel_agent.DEFAULT",
+          "service.name": "s07_travel_agent.DEFAULT",
+          "cloud.region": "us-east-1",
+          "aws.log.stream.names": "otel-rt-logs",
+          "telemetry.sdk.name": "opentelemetry",
+          "aws.service.type": "gen_ai_agent",
+          "telemetry.sdk.language": "python",
+          "cloud.provider": "aws",
+          "service.instance.id": "0ed2e3d1-6c6a-423b-a17e-995d6df0e539",
+          "cloud.resource_id": "arn:aws:bedrock-agentcore:us-east-1:404379475045:runtime/s07_travel_agent-27Y5YeBlWs/runtime-endpoint/DEFAULT:DEFAULT",
+          "aws.log.group.names": "/aws/bedrock-agentcore/runtimes/s07_travel_agent-27Y5YeBlWs-DEFAULT",
+          "telemetry.sdk.version": "1.45.2",
+          "cloud.platform": "aws_bedrock_agentcore",
+          "telemetry.auto.version": "0.24.0-aws"
+        }
+      },
+      "scope": {
+        "name": "strands.telemetry.tracer",
+        "version": ""
+      },
+      "traceId": "6b18edbc60185fe4333ce3a611274764",
+      "spanId": "1ae0d7745e8dbb08",
+      "parentSpanId": "1f18a9f31f7dc29b",
+      "flags": 256,
+      "name": "chat",
+      "kind": "INTERNAL",
+      "startTimeUnixNano": 1796795836831598932,
+      "endTimeUnixNano": 1796795837276028006,
+      "durationNano": 444429074,
+      "attributes": {
+        "aws.local.service": "s07_travel_agent.DEFAULT",
+        "gen_ai.usage.prompt_tokens": 1076,
+        "gen_ai.usage.output_tokens": 55,
+        "gen_ai.server.request.duration": 438,
+        "gen_ai.usage.total_tokens": 1131,
+        "gen_ai.usage.completion_tokens": 55,
+        "aws.genai.span_kind": "LLM",
+        "gen_ai.event.start_time": "2026-12-09T05:57:16.831615+00:00",
+        "gen_ai.server.time_to_first_token": 259,
+        "aws.local.environment": "bedrock-agentcore:default",
+        "gen_ai.provider.name": "strands-agents",
+        "gen_ai.operation.name": "chat",
+        "gen_ai.event.end_time": "2026-12-09T05:57:17.275765+00:00",
+        "gen_ai.usage.input_tokens": 1076,
+        "aws.genai.token_count_total": 1131,
+        "gen_ai.request.model": "amazon.nova-micro-v1:0",
+        "PlatformType": "AWS::BedrockAgentCore",
+        "session.id": "f52ea114-5344-4e2f-8490-ef61f7eca1f8",
+        "gen_ai.system": "strands-agents"
+      },
+      "status": {
+        "code": "OK"
+      }
+    },
+    {
+      "resource": {
+        "attributes": {
+          "deployment.environment.name": "bedrock-agentcore:default",
+          "aws.local.service": "s07_travel_agent.DEFAULT",
+          "service.name": "s07_travel_agent.DEFAULT",
+          "cloud.region": "us-east-1",
+          "aws.log.stream.names": "otel-rt-logs",
+          "telemetry.sdk.name": "opentelemetry",
+          "aws.service.type": "gen_ai_agent",
+          "telemetry.sdk.language": "python",
+          "cloud.provider": "aws",
+          "service.instance.id": "0ed2e3d1-6c6a-423b-a17e-995d6df0e539",
+          "cloud.resource_id": "arn:aws:bedrock-agentcore:us-east-1:404379475045:runtime/s07_travel_agent-27Y5YeBlWs/runtime-endpoint/DEFAULT:DEFAULT",
+          "aws.log.group.names": "/aws/bedrock-agentcore/runtimes/s07_travel_agent-27Y5YeBlWs-DEFAULT",
+          "telemetry.sdk.version": "1.45.2",
+          "cloud.platform": "aws_bedrock_agentcore",
+          "telemetry.auto.version": "0.24.0-aws"
+        }
+      },
+      "scope": {
+        "name": "strands.telemetry.tracer",
+        "version": ""
+      },
+      "traceId": "6b18edbc60185fe4333ce3a611274764",
+      "spanId": "1f18a9f31f7dc29b",
+      "parentSpanId": "74cebd6d8bf2a383",
+      "flags": 256,
+      "name": "execute_event_loop_cycle",
+      "kind": "INTERNAL",
+      "startTimeUnixNano": 1796795836831086311,
+      "endTimeUnixNano": 1796795837278225369,
+      "durationNano": 447139058,
+      "attributes": {
+        "aws.local.service": "s07_travel_agent.DEFAULT",
+        "gen_ai.operation.name": "execute_event_loop_cycle",
+        "gen_ai.event.end_time": "2026-12-09T05:57:17.278212+00:00",
+        "event_loop.cycle_id": "3310f20d-3104-4190-85b8-c12ab241c25d",
+        "gen_ai.event.start_time": "2026-12-09T05:57:16.831101+00:00",
+        "PlatformType": "AWS::BedrockAgentCore",
+        "session.id": "f52ea114-5344-4e2f-8490-ef61f7eca1f8",
+        "gen_ai.system": "strands-agents",
+        "aws.local.environment": "bedrock-agentcore:default",
+        "gen_ai.provider.name": "strands-agents"
+      },
+      "status": {
+        "code": "OK"
+      }
+    },
+    {
+      "resource": {
+        "attributes": {
+          "deployment.environment.name": "bedrock-agentcore:default",
+          "aws.local.service": "s07_travel_agent.DEFAULT",
+          "service.name": "s07_travel_agent.DEFAULT",
+          "cloud.region": "us-east-1",
+          "aws.log.stream.names": "otel-rt-logs",
+          "telemetry.sdk.name": "opentelemetry",
+          "aws.service.type": "gen_ai_agent",
+          "telemetry.sdk.language": "python",
+          "cloud.provider": "aws",
+          "service.instance.id": "0ed2e3d1-6c6a-423b-a17e-995d6df0e539",
+          "cloud.resource_id": "arn:aws:bedrock-agentcore:us-east-1:404379475045:runtime/s07_travel_agent-27Y5YeBlWs/runtime-endpoint/DEFAULT:DEFAULT",
+          "aws.log.group.names": "/aws/bedrock-agentcore/runtimes/s07_travel_agent-27Y5YeBlWs-DEFAULT",
+          "telemetry.sdk.version": "1.45.2",
+          "cloud.platform": "aws_bedrock_agentcore",
+          "telemetry.auto.version": "0.24.0-aws"
+        }
+      },
+      "scope": {
+        "name": "strands.telemetry.tracer",
+        "version": ""
+      },
+      "traceId": "6b18edbc60185fe4333ce3a611274764",
+      "spanId": "74cebd6d8bf2a383",
+      "parentSpanId": "dde1f5515b36b272",
+      "flags": 256,
+      "name": "invoke_agent Strands Agents",
+      "kind": "INTERNAL",
+      "startTimeUnixNano": 1796795836830767525,
+      "endTimeUnixNano": 1796795837786959539,
+      "durationNano": 956192014,
+      "attributes": {
+        "aws.local.service": "s07_travel_agent.DEFAULT",
+        "gen_ai.usage.prompt_tokens": 5488,
+        "gen_ai.usage.output_tokens": 424,
+        "gen_ai.usage.cache_write_input_tokens": 0,
+        "gen_ai.agent.name": "Strands Agents",
+        "gen_ai.usage.total_tokens": 5912,
+        "gen_ai.usage.completion_tokens": 424,
+        "aws.genai.span_kind": "AGENT",
+        "gen_ai.event.start_time": "2026-12-09T05:57:16.830789+00:00",
+        "aws.local.environment": "bedrock-agentcore:default",
+        "gen_ai.provider.name": "strands-agents",
+        "gen_ai.operation.name": "invoke_agent",
+        "gen_ai.event.end_time": "2026-12-09T05:57:17.786939+00:00",
+        "gen_ai.usage.input_tokens": 5488,
+        "aws.genai.token_count_total": 5912,
+        "gen_ai.request.model": "amazon.nova-micro-v1:0",
+        "gen_ai.usage.cache_read_input_tokens": 0,
+        "gen_ai.agent.tools": "[\"get_flight_info\", \"get_hotel_recommendations\", \"get_weather_forecast\"]",
+        "PlatformType": "AWS::BedrockAgentCore",
+        "gen_ai.usage.cache_creation.input_tokens": 0,
+        "session.id": "f52ea114-5344-4e2f-8490-ef61f7eca1f8",
+        "gen_ai.system": "strands-agents",
+        "gen_ai.usage.cache_read.input_tokens": 0
+      },
+      "status": {
+        "code": "OK"
+      }
+    },
+    {
+      "resource": {
+        "attributes": {
+          "telemetry.sdk.language": "python",
+          "telemetry.sdk.name": "opentelemetry",
+          "telemetry.sdk.version": "1.45.2",
+          "service.instance.id": "0ed2e3d1-6c6a-423b-a17e-995d6df0e539",
+          "service.name": "s07_travel_agent.DEFAULT",
+          "aws.log.group.names": "/aws/bedrock-agentcore/runtimes/s07_travel_agent-27Y5YeBlWs-DEFAULT",
+          "aws.log.stream.names": "otel-rt-logs",
+          "deployment.environment.name": "bedrock-agentcore:default",
+          "cloud.resource_id": "arn:aws:bedrock-agentcore:us-east-1:404379475045:runtime/s07_travel_agent-27Y5YeBlWs/runtime-endpoint/DEFAULT:DEFAULT",
+          "cloud.platform": "aws_bedrock_agentcore",
+          "cloud.provider": "aws",
+          "cloud.region": "us-east-1",
+          "telemetry.auto.version": "0.24.0-aws",
+          "aws.local.service": "s07_travel_agent.DEFAULT",
+          "aws.service.type": "gen_ai_agent"
+        }
+      },
+      "scope": {
+        "name": "strands.telemetry.tracer"
+      },
+      "timeUnixNano": 1796795835617736654,
+      "observedTimeUnixNano": 1796795836515809729,
+      "severityNumber": 9,
+      "severityText": "",
+      "body": {
+        "input": {
+          "messages": [
+            {
+              "role": "system",
+              "content": {
+                "content": "[{\"text\": \"You are a helpful travel assistant. You can provide flight information, hotel recommendations, and weather forecasts for travel planning. Only answer questions related to travel \u2014 flights, hotels, and weather. For anything outside travel, politely decline and redirect to travel topics.\"}]"
+              }
+            },
+            {
+              "role": "user",
+              "content": {
+                "content": "[{\"text\": \"Can you recommend a mid-range hotel in Paris?\"}]"
+              }
+            }
+          ]
+        },
+        "output": {
+          "messages": [
+            {
+              "role": "assistant",
+              "content": {
+                "message": "Here's a mid-range hotel recommendation in Paris:\n\n- **Hotel des Grands Boulevards**\n  - **Price:** \u20ac180 per night\n  - **Description:** This boutique hotel features a rooftop terrace and is located in a great area.\n\nIf you need more hotel options or details, feel free to ask!\n",
+                "finish_reason": "end_turn"
+              }
+            }
+          ]
+        }
+      },
+      "attributes": {
+        "event.name": "strands.telemetry.tracer",
+        "session.id": "f52ea114-5344-4e2f-8490-ef61f7eca1f8"
+      },
+      "flags": 1,
+      "traceId": "6b18edba739ebb6357b1e5a75b46d5cb",
+      "spanId": "fe8a757604811c88",
+      "eventName": "strands.telemetry.tracer"
+    },
+    {
+      "resource": {
+        "attributes": {
+          "telemetry.sdk.language": "python",
+          "telemetry.sdk.name": "opentelemetry",
+          "telemetry.sdk.version": "1.45.2",
+          "service.instance.id": "0ed2e3d1-6c6a-423b-a17e-995d6df0e539",
+          "service.name": "s07_travel_agent.DEFAULT",
+          "aws.log.group.names": "/aws/bedrock-agentcore/runtimes/s07_travel_agent-27Y5YeBlWs-DEFAULT",
+          "aws.log.stream.names": "otel-rt-logs",
+          "deployment.environment.name": "bedrock-agentcore:default",
+          "cloud.resource_id": "arn:aws:bedrock-agentcore:us-east-1:404379475045:runtime/s07_travel_agent-27Y5YeBlWs/runtime-endpoint/DEFAULT:DEFAULT",
+          "cloud.platform": "aws_bedrock_agentcore",
+          "cloud.provider": "aws",
+          "cloud.region": "us-east-1",
+          "telemetry.auto.version": "0.24.0-aws",
+          "aws.local.service": "s07_travel_agent.DEFAULT",
+          "aws.service.type": "gen_ai_agent"
+        }
+      },
+      "scope": {
+        "name": "strands.telemetry.tracer"
+      },
+      "timeUnixNano": 1796795835617320208,
+      "observedTimeUnixNano": 1796795836515740395,
+      "severityNumber": 9,
+      "severityText": "",
+      "body": {
+        "input": {
+          "messages": [
+            {
+              "role": "user",
+              "content": {
+                "content": "[{\"text\": \"Can you recommend a mid-range hotel in Paris?\"}]"
+              }
+            },
+            {
+              "role": "tool",
+              "content": {
+                "content": "[{\"toolResult\": {\"toolUseId\": \"tooluse_S1HTRQRlBYz6KE5igCtt2w\", \"status\": \"success\", \"content\": [{\"text\": \"Hotel des Grands Boulevards (\u20ac180/night) - Boutique hotel, rooftop terrace, great location.\"}]}}]"
+              }
+            }
+          ]
+        },
+        "output": {
+          "messages": [
+            {
+              "role": "assistant",
+              "content": {
+                "content": "[{\"text\": \"<thinking> The user is asking for a mid-range hotel recommendation in Paris. I will use the \\\"get_hotel_recommendations\\\" tool with the city set as \\\"Paris\\\" and the budget set to \\\"medium\\\". </thinking> \"}, {\"toolUse\": {\"toolUseId\": \"tooluse_S1HTRQRlBYz6KE5igCtt2w\", \"name\": \"get_hotel_recommendations\", \"input\": {\"city\": \"Paris\", \"budget\": \"medium\"}}}]"
+              }
+            }
+          ]
+        }
+      },
+      "attributes": {
+        "event.name": "strands.telemetry.tracer",
+        "session.id": "f52ea114-5344-4e2f-8490-ef61f7eca1f8"
+      },
+      "flags": 1,
+      "traceId": "6b18edba739ebb6357b1e5a75b46d5cb",
+      "spanId": "591b40ded37d171a",
+      "eventName": "strands.telemetry.tracer"
+    },
+    {
+      "resource": {
+        "attributes": {
+          "telemetry.sdk.language": "python",
+          "telemetry.sdk.name": "opentelemetry",
+          "telemetry.sdk.version": "1.45.2",
+          "service.instance.id": "0ed2e3d1-6c6a-423b-a17e-995d6df0e539",
+          "service.name": "s07_travel_agent.DEFAULT",
+          "aws.log.group.names": "/aws/bedrock-agentcore/runtimes/s07_travel_agent-27Y5YeBlWs-DEFAULT",
+          "aws.log.stream.names": "otel-rt-logs",
+          "deployment.environment.name": "bedrock-agentcore:default",
+          "cloud.resource_id": "arn:aws:bedrock-agentcore:us-east-1:404379475045:runtime/s07_travel_agent-27Y5YeBlWs/runtime-endpoint/DEFAULT:DEFAULT",
+          "cloud.platform": "aws_bedrock_agentcore",
+          "cloud.provider": "aws",
+          "cloud.region": "us-east-1",
+          "telemetry.auto.version": "0.24.0-aws",
+          "aws.local.service": "s07_travel_agent.DEFAULT",
+          "aws.service.type": "gen_ai_agent"
+        }
+      },
+      "scope": {
+        "name": "strands.telemetry.tracer"
+      },
+      "timeUnixNano": 1796795835616956208,
+      "observedTimeUnixNano": 1796795836515652227,
+      "severityNumber": 9,
+      "severityText": "",
+      "body": {
+        "input": {
+          "messages": [
+            {
+              "role": "system",
+              "content": {
+                "content": "[{\"text\": \"You are a helpful travel assistant. You can provide flight information, hotel recommendations, and weather forecasts for travel planning. Only answer questions related to travel \u2014 flights, hotels, and weather. For anything outside travel, politely decline and redirect to travel topics.\"}]"
+              }
+            },
+            {
+              "role": "user",
+              "content": {
+                "content": "[{\"text\": \"Can you recommend a mid-range hotel in Paris?\"}]"
+              }
+            },
+            {
+              "role": "tool",
+              "content": {
+                "content": "[{\"toolResult\": {\"toolUseId\": \"tooluse_S1HTRQRlBYz6KE5igCtt2w\", \"status\": \"success\", \"content\": [{\"text\": \"Hotel des Grands Boulevards (\u20ac180/night) - Boutique hotel, rooftop terrace, great location.\"}]}}]"
+              }
+            }
+          ]
+        },
+        "output": {
+          "messages": [
+            {
+              "role": "assistant",
+              "content": {
+                "content": "[{\"text\": \"<thinking> The user is asking for a mid-range hotel recommendation in Paris. I will use the \\\"get_hotel_recommendations\\\" tool with the city set as \\\"Paris\\\" and the budget set to \\\"medium\\\". </thinking> \"}, {\"toolUse\": {\"toolUseId\": \"tooluse_S1HTRQRlBYz6KE5igCtt2w\", \"name\": \"get_hotel_recommendations\", \"input\": {\"city\": \"Paris\", \"budget\": \"medium\"}}}]"
+              }
+            },
+            {
+              "role": "assistant",
+              "content": {
+                "finish_reason": "end_turn",
+                "message": "[{\"text\": \"Here's a mid-range hotel recommendation in Paris:\\n\\n- **Hotel des Grands Boulevards**\\n  - **Price:** \u20ac180 per night\\n  - **Description:** This boutique hotel features a rooftop terrace and is located in a great area.\\n\\nIf you need more hotel options or details, feel free to ask!\"}]"
+              }
+            }
+          ]
+        }
+      },
+      "attributes": {
+        "event.name": "strands.telemetry.tracer",
+        "session.id": "f52ea114-5344-4e2f-8490-ef61f7eca1f8"
+      },
+      "flags": 1,
+      "traceId": "6b18edba739ebb6357b1e5a75b46d5cb",
+      "spanId": "8f965a762599dabc",
+      "eventName": "strands.telemetry.tracer"
+    },
+    {
+      "resource": {
+        "attributes": {
+          "deployment.environment.name": "bedrock-agentcore:default",
+          "aws.local.service": "s07_travel_agent.DEFAULT",
+          "service.name": "s07_travel_agent.DEFAULT",
+          "cloud.region": "us-east-1",
+          "aws.log.stream.names": "otel-rt-logs",
+          "telemetry.sdk.name": "opentelemetry",
+          "aws.service.type": "gen_ai_agent",
+          "telemetry.sdk.language": "python",
+          "cloud.provider": "aws",
+          "service.instance.id": "0ed2e3d1-6c6a-423b-a17e-995d6df0e539",
+          "cloud.resource_id": "arn:aws:bedrock-agentcore:us-east-1:404379475045:runtime/s07_travel_agent-27Y5YeBlWs/runtime-endpoint/DEFAULT:DEFAULT",
+          "aws.log.group.names": "/aws/bedrock-agentcore/runtimes/s07_travel_agent-27Y5YeBlWs-DEFAULT",
+          "telemetry.sdk.version": "1.45.2",
+          "cloud.platform": "aws_bedrock_agentcore",
+          "telemetry.auto.version": "0.24.0-aws"
+        }
+      },
+      "scope": {
+        "name": "strands.telemetry.tracer",
+        "version": ""
+      },
+      "traceId": "6b18edba739ebb6357b1e5a75b46d5cb",
+      "spanId": "8f965a762599dabc",
+      "parentSpanId": "591b40ded37d171a",
+      "flags": 256,
+      "name": "chat",
+      "kind": "INTERNAL",
+      "startTimeUnixNano": 1796795835140685700,
+      "endTimeUnixNano": 1796795835616956208,
+      "durationNano": 476270508,
+      "attributes": {
+        "aws.local.service": "s07_travel_agent.DEFAULT",
+        "gen_ai.usage.prompt_tokens": 994,
+        "gen_ai.usage.output_tokens": 68,
+        "gen_ai.server.request.duration": 471,
+        "gen_ai.usage.total_tokens": 1062,
+        "gen_ai.usage.completion_tokens": 68,
+        "aws.genai.span_kind": "LLM",
+        "gen_ai.event.start_time": "2026-12-09T05:57:15.140701+00:00",
+        "gen_ai.server.time_to_first_token": 253,
+        "aws.local.environment": "bedrock-agentcore:default",
+        "gen_ai.provider.name": "strands-agents",
+        "gen_ai.operation.name": "chat",
+        "gen_ai.event.end_time": "2026-12-09T05:57:15.616925+00:00",
+        "gen_ai.usage.input_tokens": 994,
+        "aws.genai.token_count_total": 1062,
+        "gen_ai.request.model": "amazon.nova-micro-v1:0",
+        "PlatformType": "AWS::BedrockAgentCore",
+        "session.id": "f52ea114-5344-4e2f-8490-ef61f7eca1f8",
+        "gen_ai.system": "strands-agents"
+      },
+      "status": {
+        "code": "OK"
+      }
+    },
+    {
+      "resource": {
+        "attributes": {
+          "deployment.environment.name": "bedrock-agentcore:default",
+          "aws.local.service": "s07_travel_agent.DEFAULT",
+          "service.name": "s07_travel_agent.DEFAULT",
+          "cloud.region": "us-east-1",
+          "aws.log.stream.names": "otel-rt-logs",
+          "telemetry.sdk.name": "opentelemetry",
+          "aws.service.type": "gen_ai_agent",
+          "telemetry.sdk.language": "python",
+          "cloud.provider": "aws",
+          "service.instance.id": "0ed2e3d1-6c6a-423b-a17e-995d6df0e539",
+          "cloud.resource_id": "arn:aws:bedrock-agentcore:us-east-1:404379475045:runtime/s07_travel_agent-27Y5YeBlWs/runtime-endpoint/DEFAULT:DEFAULT",
+          "aws.log.group.names": "/aws/bedrock-agentcore/runtimes/s07_travel_agent-27Y5YeBlWs-DEFAULT",
+          "telemetry.sdk.version": "1.45.2",
+          "cloud.platform": "aws_bedrock_agentcore",
+          "telemetry.auto.version": "0.24.0-aws"
+        }
+      },
+      "scope": {
+        "name": "strands.telemetry.tracer",
+        "version": ""
+      },
+      "traceId": "6b18edba739ebb6357b1e5a75b46d5cb",
+      "spanId": "591b40ded37d171a",
+      "parentSpanId": "fe8a757604811c88",
+      "flags": 256,
+      "name": "execute_event_loop_cycle",
+      "kind": "INTERNAL",
+      "startTimeUnixNano": 1796795835140248882,
+      "endTimeUnixNano": 1796795835617320208,
+      "durationNano": 477071326,
+      "attributes": {
+        "aws.local.service": "s07_travel_agent.DEFAULT",
+        "gen_ai.operation.name": "execute_event_loop_cycle",
+        "gen_ai.event.end_time": "2026-12-09T05:57:15.617306+00:00",
+        "event_loop.cycle_id": "9db18992-d4fb-4974-a401-89e8fb36e4c1",
+        "gen_ai.event.start_time": "2026-12-09T05:57:15.140266+00:00",
+        "event_loop.parent_cycle_id": "472ac161-453c-4378-ba72-c74b5e8c9d6c",
+        "PlatformType": "AWS::BedrockAgentCore",
+        "session.id": "f52ea114-5344-4e2f-8490-ef61f7eca1f8",
+        "gen_ai.system": "strands-agents",
+        "aws.local.environment": "bedrock-agentcore:default",
+        "gen_ai.provider.name": "strands-agents"
+      },
+      "status": {
+        "code": "OK"
+      }
+    },
+    {
+      "resource": {
+        "attributes": {
+          "telemetry.sdk.language": "python",
+          "telemetry.sdk.name": "opentelemetry",
+          "telemetry.sdk.version": "1.45.2",
+          "service.instance.id": "0ed2e3d1-6c6a-423b-a17e-995d6df0e539",
+          "service.name": "s07_travel_agent.DEFAULT",
+          "aws.log.group.names": "/aws/bedrock-agentcore/runtimes/s07_travel_agent-27Y5YeBlWs-DEFAULT",
+          "aws.log.stream.names": "otel-rt-logs",
+          "deployment.environment.name": "bedrock-agentcore:default",
+          "cloud.resource_id": "arn:aws:bedrock-agentcore:us-east-1:404379475045:runtime/s07_travel_agent-27Y5YeBlWs/runtime-endpoint/DEFAULT:DEFAULT",
+          "cloud.platform": "aws_bedrock_agentcore",
+          "cloud.provider": "aws",
+          "cloud.region": "us-east-1",
+          "telemetry.auto.version": "0.24.0-aws",
+          "aws.local.service": "s07_travel_agent.DEFAULT",
+          "aws.service.type": "gen_ai_agent"
+        }
+      },
+      "scope": {
+        "name": "strands.telemetry.tracer"
+      },
+      "timeUnixNano": 1796795835140095357,
+      "observedTimeUnixNano": 1796795836515535233,
+      "severityNumber": 9,
+      "severityText": "",
+      "body": {
+        "input": {
+          "messages": [
+            {
+              "role": "user",
+              "content": {
+                "content": "[{\"text\": \"Can you recommend a mid-range hotel in Paris?\"}]"
+              }
+            },
+            {
+              "role": "tool",
+              "content": {
+                "content": "[{\"toolResult\": {\"toolUseId\": \"tooluse_sTQQSacvb9X1RcGsbXUNq4\", \"status\": \"success\", \"content\": [{\"text\": \"Flight AA100 departs JFK at 22:00, arrives LHR at 10:00+1. Duration: 7h. Price: $650.\"}]}}]"
+              }
+            }
+          ]
+        },
+        "output": {
+          "messages": [
+            {
+              "role": "assistant",
+              "content": {
+                "content": "[{\"text\": \"Here are the available flights from New York to London:\\n\\n- **Flight AA100**\\n  - **Departs from:** New York (JFK) at 22:00\\n  - **Arrives in:** London (LHR) at 10:00+1 (next day)\\n  - **Duration:** 7 hours\\n  - **Price:** $650\\n\\nIf you need more flight details or information on other flights, let me know!\"}]"
+              }
+            },
+            {
+              "role": "assistant",
+              "content": {
+                "message": "[{\"text\": \"<thinking> The user is asking for a mid-range hotel recommendation in Paris. I will use the \\\"get_hotel_recommendations\\\" tool with the city set as \\\"Paris\\\" and the budget set to \\\"medium\\\". </thinking> \"}, {\"toolUse\": {\"toolUseId\": \"tooluse_S1HTRQRlBYz6KE5igCtt2w\", \"name\": \"get_hotel_recommendations\", \"input\": {\"city\": \"Paris\", \"budget\": \"medium\"}}}]",
+                "tool.result": "[{\"toolResult\": {\"toolUseId\": \"tooluse_S1HTRQRlBYz6KE5igCtt2w\", \"status\": \"success\", \"content\": [{\"text\": \"Hotel des Grands Boulevards (\u20ac180/night) - Boutique hotel, rooftop terrace, great location.\"}]}}]"
+              }
+            },
+            {
+              "role": "assistant",
+              "content": "[{\"toolResult\": {\"toolUseId\": \"tooluse_S1HTRQRlBYz6KE5igCtt2w\", \"status\": \"success\", \"content\": [{\"text\": \"Hotel des Grands Boulevards (\u20ac180/night) - Boutique hotel, rooftop terrace, great location.\"}]}}]"
+            }
+          ]
+        }
+      },
+      "attributes": {
+        "event.name": "strands.telemetry.tracer",
+        "session.id": "f52ea114-5344-4e2f-8490-ef61f7eca1f8"
+      },
+      "flags": 1,
+      "traceId": "6b18edba739ebb6357b1e5a75b46d5cb",
+      "spanId": "1b6841325b382fae",
+      "eventName": "strands.telemetry.tracer"
+    },
+    {
+      "resource": {
+        "attributes": {
+          "telemetry.sdk.language": "python",
+          "telemetry.sdk.name": "opentelemetry",
+          "telemetry.sdk.version": "1.45.2",
+          "service.instance.id": "0ed2e3d1-6c6a-423b-a17e-995d6df0e539",
+          "service.name": "s07_travel_agent.DEFAULT",
+          "aws.log.group.names": "/aws/bedrock-agentcore/runtimes/s07_travel_agent-27Y5YeBlWs-DEFAULT",
+          "aws.log.stream.names": "otel-rt-logs",
+          "deployment.environment.name": "bedrock-agentcore:default",
+          "cloud.resource_id": "arn:aws:bedrock-agentcore:us-east-1:404379475045:runtime/s07_travel_agent-27Y5YeBlWs/runtime-endpoint/DEFAULT:DEFAULT",
+          "cloud.platform": "aws_bedrock_agentcore",
+          "cloud.provider": "aws",
+          "cloud.region": "us-east-1",
+          "telemetry.auto.version": "0.24.0-aws",
+          "aws.local.service": "s07_travel_agent.DEFAULT",
+          "aws.service.type": "gen_ai_agent"
+        }
+      },
+      "scope": {
+        "name": "strands.telemetry.tracer"
+      },
+      "timeUnixNano": 1796795835139314306,
+      "observedTimeUnixNano": 1796795836515466119,
+      "severityNumber": 9,
+      "severityText": "",
+      "body": {
+        "input": {
+          "messages": [
+            {
+              "role": "tool",
+              "content": {
+                "role": "tool",
+                "content": "{\"city\": \"Paris\", \"budget\": \"medium\"}",
+                "id": "tooluse_S1HTRQRlBYz6KE5igCtt2w"
+              }
+            }
+          ]
+        },
+        "output": {
+          "messages": [
+            {
+              "role": "assistant",
+              "content": {
+                "message": "[{\"text\": \"Hotel des Grands Boulevards (\u20ac180/night) - Boutique hotel, rooftop terrace, great location.\"}]",
+                "id": "tooluse_S1HTRQRlBYz6KE5igCtt2w"
+              }
+            }
+          ]
+        }
+      },
+      "attributes": {
+        "event.name": "strands.telemetry.tracer",
+        "session.id": "f52ea114-5344-4e2f-8490-ef61f7eca1f8"
+      },
+      "flags": 1,
+      "traceId": "6b18edba739ebb6357b1e5a75b46d5cb",
+      "spanId": "74e101b54246e4b2",
+      "eventName": "strands.telemetry.tracer"
+    },
+    {
+      "resource": {
+        "attributes": {
+          "deployment.environment.name": "bedrock-agentcore:default",
+          "aws.local.service": "s07_travel_agent.DEFAULT",
+          "service.name": "s07_travel_agent.DEFAULT",
+          "cloud.region": "us-east-1",
+          "aws.log.stream.names": "otel-rt-logs",
+          "telemetry.sdk.name": "opentelemetry",
+          "aws.service.type": "gen_ai_agent",
+          "telemetry.sdk.language": "python",
+          "cloud.provider": "aws",
+          "service.instance.id": "0ed2e3d1-6c6a-423b-a17e-995d6df0e539",
+          "cloud.resource_id": "arn:aws:bedrock-agentcore:us-east-1:404379475045:runtime/s07_travel_agent-27Y5YeBlWs/runtime-endpoint/DEFAULT:DEFAULT",
+          "aws.log.group.names": "/aws/bedrock-agentcore/runtimes/s07_travel_agent-27Y5YeBlWs-DEFAULT",
+          "telemetry.sdk.version": "1.45.2",
+          "cloud.platform": "aws_bedrock_agentcore",
+          "telemetry.auto.version": "0.24.0-aws"
+        }
+      },
+      "scope": {
+        "name": "strands.telemetry.tracer",
+        "version": ""
+      },
+      "traceId": "6b18edba739ebb6357b1e5a75b46d5cb",
+      "spanId": "74e101b54246e4b2",
+      "parentSpanId": "1b6841325b382fae",
+      "flags": 256,
+      "name": "execute_tool get_hotel_recommendations",
+      "kind": "INTERNAL",
+      "startTimeUnixNano": 1796795835138858239,
+      "endTimeUnixNano": 1796795835139314306,
+      "durationNano": 456067,
+      "attributes": {
+        "aws.local.service": "s07_travel_agent.DEFAULT",
+        "gen_ai.tool.status": "success",
+        "gen_ai.tool.call.id": "tooluse_S1HTRQRlBYz6KE5igCtt2w",
+        "gen_ai.tool.description": "Get hotel recommendations for a city within a budget range (low/medium/high).",
+        "gen_ai.tool.json_schema": "{\"properties\": {\"city\": {\"description\": \"Parameter city\", \"type\": \"string\"}, \"budget\": {\"default\": \"medium\", \"description\": \"Parameter budget\", \"type\": \"string\"}}, \"required\": [\"city\"], \"type\": \"object\"}",
+        "aws.genai.span_kind": "TOOL",
+        "gen_ai.event.start_time": "2026-12-09T05:57:15.138885+00:00",
+        "aws.local.environment": "bedrock-agentcore:default",
+        "gen_ai.provider.name": "strands-agents",
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.event.end_time": "2026-12-09T05:57:15.139297+00:00",
+        "gen_ai.tool.name": "get_hotel_recommendations",
+        "PlatformType": "AWS::BedrockAgentCore",
+        "session.id": "f52ea114-5344-4e2f-8490-ef61f7eca1f8",
+        "gen_ai.system": "strands-agents"
+      },
+      "status": {
+        "code": "OK"
+      }
+    },
+    {
+      "resource": {
+        "attributes": {
+          "telemetry.sdk.language": "python",
+          "telemetry.sdk.name": "opentelemetry",
+          "telemetry.sdk.version": "1.45.2",
+          "service.instance.id": "0ed2e3d1-6c6a-423b-a17e-995d6df0e539",
+          "service.name": "s07_travel_agent.DEFAULT",
+          "aws.log.group.names": "/aws/bedrock-agentcore/runtimes/s07_travel_agent-27Y5YeBlWs-DEFAULT",
+          "aws.log.stream.names": "otel-rt-logs",
+          "deployment.environment.name": "bedrock-agentcore:default",
+          "cloud.resource_id": "arn:aws:bedrock-agentcore:us-east-1:404379475045:runtime/s07_travel_agent-27Y5YeBlWs/runtime-endpoint/DEFAULT:DEFAULT",
+          "cloud.platform": "aws_bedrock_agentcore",
+          "cloud.provider": "aws",
+          "cloud.region": "us-east-1",
+          "telemetry.auto.version": "0.24.0-aws",
+          "aws.local.service": "s07_travel_agent.DEFAULT",
+          "aws.service.type": "gen_ai_agent"
+        }
+      },
+      "scope": {
+        "name": "strands.telemetry.tracer"
+      },
+      "timeUnixNano": 1796795835138040131,
+      "observedTimeUnixNano": 1796795836515402924,
+      "severityNumber": 9,
+      "severityText": "",
+      "body": {
+        "input": {
+          "messages": [
+            {
+              "role": "system",
+              "content": {
+                "content": "[{\"text\": \"You are a helpful travel assistant. You can provide flight information, hotel recommendations, and weather forecasts for travel planning. Only answer questions related to travel \u2014 flights, hotels, and weather. For anything outside travel, politely decline and redirect to travel topics.\"}]"
+              }
+            },
+            {
+              "role": "user",
+              "content": {
+                "content": "[{\"text\": \"Can you recommend a mid-range hotel in Paris?\"}]"
+              }
+            },
+            {
+              "role": "tool",
+              "content": {
+                "content": "[{\"toolResult\": {\"toolUseId\": \"tooluse_sTQQSacvb9X1RcGsbXUNq4\", \"status\": \"success\", \"content\": [{\"text\": \"Flight AA100 departs JFK at 22:00, arrives LHR at 10:00+1. Duration: 7h. Price: $650.\"}]}}]"
+              }
+            }
+          ]
+        },
+        "output": {
+          "messages": [
+            {
+              "role": "assistant",
+              "content": {
+                "content": "[{\"text\": \"Here are the available flights from New York to London:\\n\\n- **Flight AA100**\\n  - **Departs from:** New York (JFK) at 22:00\\n  - **Arrives in:** London (LHR) at 10:00+1 (next day)\\n  - **Duration:** 7 hours\\n  - **Price:** $650\\n\\nIf you need more flight details or information on other flights, let me know!\"}]"
+              }
+            },
+            {
+              "role": "assistant",
+              "content": {
+                "finish_reason": "tool_use",
+                "message": "[{\"text\": \"<thinking> The user is asking for a mid-range hotel recommendation in Paris. I will use the \\\"get_hotel_recommendations\\\" tool with the city set as \\\"Paris\\\" and the budget set to \\\"medium\\\". </thinking> \"}, {\"toolUse\": {\"toolUseId\": \"tooluse_S1HTRQRlBYz6KE5igCtt2w\", \"name\": \"get_hotel_recommendations\", \"input\": {\"city\": \"Paris\", \"budget\": \"medium\"}}}]"
+              }
+            }
+          ]
+        }
+      },
+      "attributes": {
+        "event.name": "strands.telemetry.tracer",
+        "session.id": "f52ea114-5344-4e2f-8490-ef61f7eca1f8"
+      },
+      "flags": 1,
+      "traceId": "6b18edba739ebb6357b1e5a75b46d5cb",
+      "spanId": "c933261dd52dd58f",
+      "eventName": "strands.telemetry.tracer"
+    },
+    {
+      "resource": {
+        "attributes": {
+          "deployment.environment.name": "bedrock-agentcore:default",
+          "aws.local.service": "s07_travel_agent.DEFAULT",
+          "service.name": "s07_travel_agent.DEFAULT",
+          "cloud.region": "us-east-1",
+          "aws.log.stream.names": "otel-rt-logs",
+          "telemetry.sdk.name": "opentelemetry",
+          "aws.service.type": "gen_ai_agent",
+          "telemetry.sdk.language": "python",
+          "cloud.provider": "aws",
+          "service.instance.id": "0ed2e3d1-6c6a-423b-a17e-995d6df0e539",
+          "cloud.resource_id": "arn:aws:bedrock-agentcore:us-east-1:404379475045:runtime/s07_travel_agent-27Y5YeBlWs/runtime-endpoint/DEFAULT:DEFAULT",
+          "aws.log.group.names": "/aws/bedrock-agentcore/runtimes/s07_travel_agent-27Y5YeBlWs-DEFAULT",
+          "telemetry.sdk.version": "1.45.2",
+          "cloud.platform": "aws_bedrock_agentcore",
+          "telemetry.auto.version": "0.24.0-aws"
+        }
+      },
+      "scope": {
+        "name": "strands.telemetry.tracer",
+        "version": ""
+      },
+      "traceId": "6b18edba739ebb6357b1e5a75b46d5cb",
+      "spanId": "c933261dd52dd58f",
+      "parentSpanId": "1b6841325b382fae",
+      "flags": 256,
+      "name": "chat",
+      "kind": "INTERNAL",
+      "startTimeUnixNano": 1796795834660559370,
+      "endTimeUnixNano": 1796795835138040131,
+      "durationNano": 477480761,
+      "attributes": {
+        "aws.local.service": "s07_travel_agent.DEFAULT",
+        "gen_ai.usage.prompt_tokens": 870,
+        "gen_ai.usage.output_tokens": 72,
+        "gen_ai.server.request.duration": 472,
+        "gen_ai.usage.total_tokens": 942,
+        "gen_ai.usage.completion_tokens": 72,
+        "aws.genai.span_kind": "LLM",
+        "gen_ai.event.start_time": "2026-12-09T05:57:14.660574+00:00",
+        "gen_ai.server.time_to_first_token": 226,
+        "aws.local.environment": "bedrock-agentcore:default",
+        "gen_ai.provider.name": "strands-agents",
+        "gen_ai.operation.name": "chat",
+        "gen_ai.event.end_time": "2026-12-09T05:57:15.138006+00:00",
+        "gen_ai.usage.input_tokens": 870,
+        "aws.genai.token_count_total": 942,
+        "gen_ai.request.model": "amazon.nova-micro-v1:0",
+        "PlatformType": "AWS::BedrockAgentCore",
+        "session.id": "f52ea114-5344-4e2f-8490-ef61f7eca1f8",
+        "gen_ai.system": "strands-agents"
+      },
+      "status": {
+        "code": "OK"
+      }
+    },
+    {
+      "resource": {
+        "attributes": {
+          "deployment.environment.name": "bedrock-agentcore:default",
+          "aws.local.service": "s07_travel_agent.DEFAULT",
+          "service.name": "s07_travel_agent.DEFAULT",
+          "cloud.region": "us-east-1",
+          "aws.log.stream.names": "otel-rt-logs",
+          "telemetry.sdk.name": "opentelemetry",
+          "aws.service.type": "gen_ai_agent",
+          "telemetry.sdk.language": "python",
+          "cloud.provider": "aws",
+          "service.instance.id": "0ed2e3d1-6c6a-423b-a17e-995d6df0e539",
+          "cloud.resource_id": "arn:aws:bedrock-agentcore:us-east-1:404379475045:runtime/s07_travel_agent-27Y5YeBlWs/runtime-endpoint/DEFAULT:DEFAULT",
+          "aws.log.group.names": "/aws/bedrock-agentcore/runtimes/s07_travel_agent-27Y5YeBlWs-DEFAULT",
+          "telemetry.sdk.version": "1.45.2",
+          "cloud.platform": "aws_bedrock_agentcore",
+          "telemetry.auto.version": "0.24.0-aws"
+        }
+      },
+      "scope": {
+        "name": "strands.telemetry.tracer",
+        "version": ""
+      },
+      "traceId": "6b18edba739ebb6357b1e5a75b46d5cb",
+      "spanId": "1b6841325b382fae",
+      "parentSpanId": "fe8a757604811c88",
+      "flags": 256,
+      "name": "execute_event_loop_cycle",
+      "kind": "INTERNAL",
+      "startTimeUnixNano": 1796795834660176106,
+      "endTimeUnixNano": 1796795835140095357,
+      "durationNano": 479919251,
+      "attributes": {
+        "aws.local.service": "s07_travel_agent.DEFAULT",
+        "gen_ai.operation.name": "execute_event_loop_cycle",
+        "gen_ai.event.end_time": "2026-12-09T05:57:15.140081+00:00",
+        "event_loop.cycle_id": "472ac161-453c-4378-ba72-c74b5e8c9d6c",
+        "gen_ai.event.start_time": "2026-12-09T05:57:14.660192+00:00",
+        "PlatformType": "AWS::BedrockAgentCore",
+        "session.id": "f52ea114-5344-4e2f-8490-ef61f7eca1f8",
+        "gen_ai.system": "strands-agents",
+        "aws.local.environment": "bedrock-agentcore:default",
+        "gen_ai.provider.name": "strands-agents"
+      },
+      "status": {
+        "code": "OK"
+      }
+    },
+    {
+      "resource": {
+        "attributes": {
+          "deployment.environment.name": "bedrock-agentcore:default",
+          "aws.local.service": "s07_travel_agent.DEFAULT",
+          "service.name": "s07_travel_agent.DEFAULT",
+          "cloud.region": "us-east-1",
+          "aws.log.stream.names": "otel-rt-logs",
+          "telemetry.sdk.name": "opentelemetry",
+          "aws.service.type": "gen_ai_agent",
+          "telemetry.sdk.language": "python",
+          "cloud.provider": "aws",
+          "service.instance.id": "0ed2e3d1-6c6a-423b-a17e-995d6df0e539",
+          "cloud.resource_id": "arn:aws:bedrock-agentcore:us-east-1:404379475045:runtime/s07_travel_agent-27Y5YeBlWs/runtime-endpoint/DEFAULT:DEFAULT",
+          "aws.log.group.names": "/aws/bedrock-agentcore/runtimes/s07_travel_agent-27Y5YeBlWs-DEFAULT",
+          "telemetry.sdk.version": "1.45.2",
+          "cloud.platform": "aws_bedrock_agentcore",
+          "telemetry.auto.version": "0.24.0-aws"
+        }
+      },
+      "scope": {
+        "name": "strands.telemetry.tracer",
+        "version": ""
+      },
+      "traceId": "6b18edba739ebb6357b1e5a75b46d5cb",
+      "spanId": "fe8a757604811c88",
+      "parentSpanId": "e425012b7260b440",
+      "flags": 256,
+      "name": "invoke_agent Strands Agents",
+      "kind": "INTERNAL",
+      "startTimeUnixNano": 1796795834659842488,
+      "endTimeUnixNano": 1796795835617736654,
+      "durationNano": 957894166,
+      "attributes": {
+        "aws.local.service": "s07_travel_agent.DEFAULT",
+        "gen_ai.usage.prompt_tokens": 3227,
+        "gen_ai.usage.output_tokens": 317,
+        "gen_ai.usage.cache_write_input_tokens": 0,
+        "gen_ai.agent.name": "Strands Agents",
+        "gen_ai.usage.total_tokens": 3544,
+        "gen_ai.usage.completion_tokens": 317,
+        "aws.genai.span_kind": "AGENT",
+        "gen_ai.event.start_time": "2026-12-09T05:57:14.659865+00:00",
+        "aws.local.environment": "bedrock-agentcore:default",
+        "gen_ai.provider.name": "strands-agents",
+        "gen_ai.operation.name": "invoke_agent",
+        "gen_ai.event.end_time": "2026-12-09T05:57:15.617715+00:00",
+        "gen_ai.usage.input_tokens": 3227,
+        "aws.genai.token_count_total": 3544,
+        "gen_ai.request.model": "amazon.nova-micro-v1:0",
+        "gen_ai.usage.cache_read_input_tokens": 0,
+        "gen_ai.agent.tools": "[\"get_flight_info\", \"get_hotel_recommendations\", \"get_weather_forecast\"]",
+        "PlatformType": "AWS::BedrockAgentCore",
+        "gen_ai.usage.cache_creation.input_tokens": 0,
+        "session.id": "f52ea114-5344-4e2f-8490-ef61f7eca1f8",
+        "gen_ai.system": "strands-agents",
+        "gen_ai.usage.cache_read.input_tokens": 0
+      },
+      "status": {
+        "code": "OK"
+      }
+    },
+    {
+      "resource": {
+        "attributes": {
+          "telemetry.sdk.language": "python",
+          "telemetry.sdk.name": "opentelemetry",
+          "telemetry.sdk.version": "1.45.2",
+          "service.instance.id": "0ed2e3d1-6c6a-423b-a17e-995d6df0e539",
+          "service.name": "s07_travel_agent.DEFAULT",
+          "aws.log.group.names": "/aws/bedrock-agentcore/runtimes/s07_travel_agent-27Y5YeBlWs-DEFAULT",
+          "aws.log.stream.names": "otel-rt-logs",
+          "deployment.environment.name": "bedrock-agentcore:default",
+          "cloud.resource_id": "arn:aws:bedrock-agentcore:us-east-1:404379475045:runtime/s07_travel_agent-27Y5YeBlWs/runtime-endpoint/DEFAULT:DEFAULT",
+          "cloud.platform": "aws_bedrock_agentcore",
+          "cloud.provider": "aws",
+          "cloud.region": "us-east-1",
+          "telemetry.auto.version": "0.24.0-aws",
+          "aws.local.service": "s07_travel_agent.DEFAULT",
+          "aws.service.type": "gen_ai_agent"
+        }
+      },
+      "scope": {
+        "name": "strands.telemetry.tracer"
+      },
+      "timeUnixNano": 1796795833337472158,
+      "observedTimeUnixNano": 1796795836515251976,
+      "severityNumber": 9,
+      "severityText": "",
+      "body": {
+        "input": {
+          "messages": [
+            {
+              "role": "system",
+              "content": {
+                "content": "[{\"text\": \"You are a helpful travel assistant. You can provide flight information, hotel recommendations, and weather forecasts for travel planning. Only answer questions related to travel \u2014 flights, hotels, and weather. For anything outside travel, politely decline and redirect to travel topics.\"}]"
+              }
+            },
+            {
+              "role": "user",
+              "content": {
+                "content": "[{\"text\": \"What flights are available from New York to London?\"}]"
+              }
+            }
+          ]
+        },
+        "output": {
+          "messages": [
+            {
+              "role": "assistant",
+              "content": {
+                "message": "Here are the available flights from New York to London:\n\n- **Flight AA100**\n  - **Departs from:** New York (JFK) at 22:00\n  - **Arrives in:** London (LHR) at 10:00+1 (next day)\n  - **Duration:** 7 hours\n  - **Price:** $650\n\nIf you need more flight details or information on other flights, let me know!\n",
+                "finish_reason": "end_turn"
+              }
+            }
+          ]
+        }
+      },
+      "attributes": {
+        "event.name": "strands.telemetry.tracer",
+        "session.id": "f52ea114-5344-4e2f-8490-ef61f7eca1f8"
+      },
+      "flags": 1,
+      "traceId": "6b18edb57ef42c635b4c845a74f308c9",
+      "spanId": "a366df396d27fd1c",
+      "eventName": "strands.telemetry.tracer"
+    },
+    {
+      "resource": {
+        "attributes": {
+          "telemetry.sdk.language": "python",
+          "telemetry.sdk.name": "opentelemetry",
+          "telemetry.sdk.version": "1.45.2",
+          "service.instance.id": "0ed2e3d1-6c6a-423b-a17e-995d6df0e539",
+          "service.name": "s07_travel_agent.DEFAULT",
+          "aws.log.group.names": "/aws/bedrock-agentcore/runtimes/s07_travel_agent-27Y5YeBlWs-DEFAULT",
+          "aws.log.stream.names": "otel-rt-logs",
+          "deployment.environment.name": "bedrock-agentcore:default",
+          "cloud.resource_id": "arn:aws:bedrock-agentcore:us-east-1:404379475045:runtime/s07_travel_agent-27Y5YeBlWs/runtime-endpoint/DEFAULT:DEFAULT",
+          "cloud.platform": "aws_bedrock_agentcore",
+          "cloud.provider": "aws",
+          "cloud.region": "us-east-1",
+          "telemetry.auto.version": "0.24.0-aws",
+          "aws.local.service": "s07_travel_agent.DEFAULT",
+          "aws.service.type": "gen_ai_agent"
+        }
+      },
+      "scope": {
+        "name": "strands.telemetry.tracer"
+      },
+      "timeUnixNano": 1796795833337038150,
+      "observedTimeUnixNano": 1796795836515184027,
+      "severityNumber": 9,
+      "severityText": "",
+      "body": {
+        "input": {
+          "messages": [
+            {
+              "role": "user",
+              "content": {
+                "content": "[{\"text\": \"What flights are available from New York to London?\"}]"
+              }
+            },
+            {
+              "role": "tool",
+              "content": {
+                "content": "[{\"toolResult\": {\"toolUseId\": \"tooluse_sTQQSacvb9X1RcGsbXUNq4\", \"status\": \"success\", \"content\": [{\"text\": \"Flight AA100 departs JFK at 22:00, arrives LHR at 10:00+1. Duration: 7h. Price: $650.\"}]}}]"
+              }
+            }
+          ]
+        },
+        "output": {
+          "messages": [
+            {
+              "role": "assistant",
+              "content": {
+                "content": "[{\"text\": \"<thinking> The user wants to know the available flights from New York to London. To provide this information, I will use the \\\"get_flight_info\\\" tool and input the origin as \\\"New York\\\" and the destination as \\\"London\\\". </thinking>\\n\"}, {\"toolUse\": {\"toolUseId\": \"tooluse_sTQQSacvb9X1RcGsbXUNq4\", \"name\": \"get_flight_info\", \"input\": {\"origin\": \"New York\", \"destination\": \"London\"}}}]"
+              }
+            }
+          ]
+        }
+      },
+      "attributes": {
+        "event.name": "strands.telemetry.tracer",
+        "session.id": "f52ea114-5344-4e2f-8490-ef61f7eca1f8"
+      },
+      "flags": 1,
+      "traceId": "6b18edb57ef42c635b4c845a74f308c9",
+      "spanId": "c9c52c05147f7afe",
+      "eventName": "strands.telemetry.tracer"
+    },
+    {
+      "resource": {
+        "attributes": {
+          "telemetry.sdk.language": "python",
+          "telemetry.sdk.name": "opentelemetry",
+          "telemetry.sdk.version": "1.45.2",
+          "service.instance.id": "0ed2e3d1-6c6a-423b-a17e-995d6df0e539",
+          "service.name": "s07_travel_agent.DEFAULT",
+          "aws.log.group.names": "/aws/bedrock-agentcore/runtimes/s07_travel_agent-27Y5YeBlWs-DEFAULT",
+          "aws.log.stream.names": "otel-rt-logs",
+          "deployment.environment.name": "bedrock-agentcore:default",
+          "cloud.resource_id": "arn:aws:bedrock-agentcore:us-east-1:404379475045:runtime/s07_travel_agent-27Y5YeBlWs/runtime-endpoint/DEFAULT:DEFAULT",
+          "cloud.platform": "aws_bedrock_agentcore",
+          "cloud.provider": "aws",
+          "cloud.region": "us-east-1",
+          "telemetry.auto.version": "0.24.0-aws",
+          "aws.local.service": "s07_travel_agent.DEFAULT",
+          "aws.service.type": "gen_ai_agent"
+        }
+      },
+      "scope": {
+        "name": "strands.telemetry.tracer"
+      },
+      "timeUnixNano": 1796795833336647090,
+      "observedTimeUnixNano": 1796795836515116087,
+      "severityNumber": 9,
+      "severityText": "",
+      "body": {
+        "input": {
+          "messages": [
+            {
+              "role": "system",
+              "content": {
+                "content": "[{\"text\": \"You are a helpful travel assistant. You can provide flight information, hotel recommendations, and weather forecasts for travel planning. Only answer questions related to travel \u2014 flights, hotels, and weather. For anything outside travel, politely decline and redirect to travel topics.\"}]"
+              }
+            },
+            {
+              "role": "user",
+              "content": {
+                "content": "[{\"text\": \"What flights are available from New York to London?\"}]"
+              }
+            },
+            {
+              "role": "tool",
+              "content": {
+                "content": "[{\"toolResult\": {\"toolUseId\": \"tooluse_sTQQSacvb9X1RcGsbXUNq4\", \"status\": \"success\", \"content\": [{\"text\": \"Flight AA100 departs JFK at 22:00, arrives LHR at 10:00+1. Duration: 7h. Price: $650.\"}]}}]"
+              }
+            }
+          ]
+        },
+        "output": {
+          "messages": [
+            {
+              "role": "assistant",
+              "content": {
+                "content": "[{\"text\": \"<thinking> The user wants to know the available flights from New York to London. To provide this information, I will use the \\\"get_flight_info\\\" tool and input the origin as \\\"New York\\\" and the destination as \\\"London\\\". </thinking>\\n\"}, {\"toolUse\": {\"toolUseId\": \"tooluse_sTQQSacvb9X1RcGsbXUNq4\", \"name\": \"get_flight_info\", \"input\": {\"origin\": \"New York\", \"destination\": \"London\"}}}]"
+              }
+            },
+            {
+              "role": "assistant",
+              "content": {
+                "finish_reason": "end_turn",
+                "message": "[{\"text\": \"Here are the available flights from New York to London:\\n\\n- **Flight AA100**\\n  - **Departs from:** New York (JFK) at 22:00\\n  - **Arrives in:** London (LHR) at 10:00+1 (next day)\\n  - **Duration:** 7 hours\\n  - **Price:** $650\\n\\nIf you need more flight details or information on other flights, let me know!\"}]"
+              }
+            }
+          ]
+        }
+      },
+      "attributes": {
+        "event.name": "strands.telemetry.tracer",
+        "session.id": "f52ea114-5344-4e2f-8490-ef61f7eca1f8"
+      },
+      "flags": 1,
+      "traceId": "6b18edb57ef42c635b4c845a74f308c9",
+      "spanId": "41be3e9bc7d7ee32",
+      "eventName": "strands.telemetry.tracer"
+    },
+    {
+      "resource": {
+        "attributes": {
+          "deployment.environment.name": "bedrock-agentcore:default",
+          "aws.local.service": "s07_travel_agent.DEFAULT",
+          "service.name": "s07_travel_agent.DEFAULT",
+          "cloud.region": "us-east-1",
+          "aws.log.stream.names": "otel-rt-logs",
+          "telemetry.sdk.name": "opentelemetry",
+          "aws.service.type": "gen_ai_agent",
+          "telemetry.sdk.language": "python",
+          "cloud.provider": "aws",
+          "service.instance.id": "0ed2e3d1-6c6a-423b-a17e-995d6df0e539",
+          "cloud.resource_id": "arn:aws:bedrock-agentcore:us-east-1:404379475045:runtime/s07_travel_agent-27Y5YeBlWs/runtime-endpoint/DEFAULT:DEFAULT",
+          "aws.log.group.names": "/aws/bedrock-agentcore/runtimes/s07_travel_agent-27Y5YeBlWs-DEFAULT",
+          "telemetry.sdk.version": "1.45.2",
+          "cloud.platform": "aws_bedrock_agentcore",
+          "telemetry.auto.version": "0.24.0-aws"
+        }
+      },
+      "scope": {
+        "name": "strands.telemetry.tracer",
+        "version": ""
+      },
+      "traceId": "6b18edb57ef42c635b4c845a74f308c9",
+      "spanId": "41be3e9bc7d7ee32",
+      "parentSpanId": "c9c52c05147f7afe",
+      "flags": 256,
+      "name": "chat",
+      "kind": "INTERNAL",
+      "startTimeUnixNano": 1796795832761997031,
+      "endTimeUnixNano": 1796795833336647090,
+      "durationNano": 574650059,
+      "attributes": {
+        "aws.local.service": "s07_travel_agent.DEFAULT",
+        "gen_ai.usage.prompt_tokens": 754,
+        "gen_ai.usage.output_tokens": 101,
+        "gen_ai.server.request.duration": 569,
+        "gen_ai.usage.total_tokens": 855,
+        "gen_ai.usage.completion_tokens": 101,
+        "aws.genai.span_kind": "LLM",
+        "gen_ai.event.start_time": "2026-12-09T05:57:12.762019+00:00",
+        "gen_ai.server.time_to_first_token": 243,
+        "aws.local.environment": "bedrock-agentcore:default",
+        "gen_ai.provider.name": "strands-agents",
+        "gen_ai.operation.name": "chat",
+        "gen_ai.event.end_time": "2026-12-09T05:57:13.336614+00:00",
+        "gen_ai.usage.input_tokens": 754,
+        "aws.genai.token_count_total": 855,
+        "gen_ai.request.model": "amazon.nova-micro-v1:0",
+        "PlatformType": "AWS::BedrockAgentCore",
+        "session.id": "f52ea114-5344-4e2f-8490-ef61f7eca1f8",
+        "gen_ai.system": "strands-agents"
+      },
+      "status": {
+        "code": "OK"
+      }
+    },
+    {
+      "resource": {
+        "attributes": {
+          "deployment.environment.name": "bedrock-agentcore:default",
+          "aws.local.service": "s07_travel_agent.DEFAULT",
+          "service.name": "s07_travel_agent.DEFAULT",
+          "cloud.region": "us-east-1",
+          "aws.log.stream.names": "otel-rt-logs",
+          "telemetry.sdk.name": "opentelemetry",
+          "aws.service.type": "gen_ai_agent",
+          "telemetry.sdk.language": "python",
+          "cloud.provider": "aws",
+          "service.instance.id": "0ed2e3d1-6c6a-423b-a17e-995d6df0e539",
+          "cloud.resource_id": "arn:aws:bedrock-agentcore:us-east-1:404379475045:runtime/s07_travel_agent-27Y5YeBlWs/runtime-endpoint/DEFAULT:DEFAULT",
+          "aws.log.group.names": "/aws/bedrock-agentcore/runtimes/s07_travel_agent-27Y5YeBlWs-DEFAULT",
+          "telemetry.sdk.version": "1.45.2",
+          "cloud.platform": "aws_bedrock_agentcore",
+          "telemetry.auto.version": "0.24.0-aws"
+        }
+      },
+      "scope": {
+        "name": "strands.telemetry.tracer",
+        "version": ""
+      },
+      "traceId": "6b18edb57ef42c635b4c845a74f308c9",
+      "spanId": "c9c52c05147f7afe",
+      "parentSpanId": "a366df396d27fd1c",
+      "flags": 256,
+      "name": "execute_event_loop_cycle",
+      "kind": "INTERNAL",
+      "startTimeUnixNano": 1796795832761234227,
+      "endTimeUnixNano": 1796795833337038150,
+      "durationNano": 575803923,
+      "attributes": {
+        "aws.local.service": "s07_travel_agent.DEFAULT",
+        "gen_ai.operation.name": "execute_event_loop_cycle",
+        "gen_ai.event.end_time": "2026-12-09T05:57:13.337025+00:00",
+        "event_loop.cycle_id": "05ee379c-a3ba-4f98-98f2-71f5d804e2e1",
+        "gen_ai.event.start_time": "2026-12-09T05:57:12.761251+00:00",
+        "event_loop.parent_cycle_id": "cc9515a3-397e-4834-b3e3-ec1c24185862",
+        "PlatformType": "AWS::BedrockAgentCore",
+        "session.id": "f52ea114-5344-4e2f-8490-ef61f7eca1f8",
+        "gen_ai.system": "strands-agents",
+        "aws.local.environment": "bedrock-agentcore:default",
+        "gen_ai.provider.name": "strands-agents"
+      },
+      "status": {
+        "code": "OK"
+      }
+    },
+    {
+      "resource": {
+        "attributes": {
+          "telemetry.sdk.language": "python",
+          "telemetry.sdk.name": "opentelemetry",
+          "telemetry.sdk.version": "1.45.2",
+          "service.instance.id": "0ed2e3d1-6c6a-423b-a17e-995d6df0e539",
+          "service.name": "s07_travel_agent.DEFAULT",
+          "aws.log.group.names": "/aws/bedrock-agentcore/runtimes/s07_travel_agent-27Y5YeBlWs-DEFAULT",
+          "aws.log.stream.names": "otel-rt-logs",
+          "deployment.environment.name": "bedrock-agentcore:default",
+          "cloud.resource_id": "arn:aws:bedrock-agentcore:us-east-1:404379475045:runtime/s07_travel_agent-27Y5YeBlWs/runtime-endpoint/DEFAULT:DEFAULT",
+          "cloud.platform": "aws_bedrock_agentcore",
+          "cloud.provider": "aws",
+          "cloud.region": "us-east-1",
+          "telemetry.auto.version": "0.24.0-aws",
+          "aws.local.service": "s07_travel_agent.DEFAULT",
+          "aws.service.type": "gen_ai_agent"
+        }
+      },
+      "scope": {
+        "name": "strands.telemetry.tracer"
+      },
+      "timeUnixNano": 1796795832761067370,
+      "observedTimeUnixNano": 1796795836514997039,
+      "severityNumber": 9,
+      "severityText": "",
+      "body": {
+        "input": {
+          "messages": [
+            {
+              "role": "user",
+              "content": {
+                "content": "[{\"text\": \"What flights are available from New York to London?\"}]"
+              }
+            }
+          ]
+        },
+        "output": {
+          "messages": [
+            {
+              "role": "assistant",
+              "content": {
+                "message": "[{\"text\": \"<thinking> The user wants to know the available flights from New York to London. To provide this information, I will use the \\\"get_flight_info\\\" tool and input the origin as \\\"New York\\\" and the destination as \\\"London\\\". </thinking>\\n\"}, {\"toolUse\": {\"toolUseId\": \"tooluse_sTQQSacvb9X1RcGsbXUNq4\", \"name\": \"get_flight_info\", \"input\": {\"origin\": \"New York\", \"destination\": \"London\"}}}]",
+                "tool.result": "[{\"toolResult\": {\"toolUseId\": \"tooluse_sTQQSacvb9X1RcGsbXUNq4\", \"status\": \"success\", \"content\": [{\"text\": \"Flight AA100 departs JFK at 22:00, arrives LHR at 10:00+1. Duration: 7h. Price: $650.\"}]}}]"
+              }
+            },
+            {
+              "role": "assistant",
+              "content": "[{\"toolResult\": {\"toolUseId\": \"tooluse_sTQQSacvb9X1RcGsbXUNq4\", \"status\": \"success\", \"content\": [{\"text\": \"Flight AA100 departs JFK at 22:00, arrives LHR at 10:00+1. Duration: 7h. Price: $650.\"}]}}]"
+            }
+          ]
+        }
+      },
+      "attributes": {
+        "event.name": "strands.telemetry.tracer",
+        "session.id": "f52ea114-5344-4e2f-8490-ef61f7eca1f8"
+      },
+      "flags": 1,
+      "traceId": "6b18edb57ef42c635b4c845a74f308c9",
+      "spanId": "b9ae535e13d57c9f",
+      "eventName": "strands.telemetry.tracer"
+    },
+    {
+      "resource": {
+        "attributes": {
+          "telemetry.sdk.language": "python",
+          "telemetry.sdk.name": "opentelemetry",
+          "telemetry.sdk.version": "1.45.2",
+          "service.instance.id": "0ed2e3d1-6c6a-423b-a17e-995d6df0e539",
+          "service.name": "s07_travel_agent.DEFAULT",
+          "aws.log.group.names": "/aws/bedrock-agentcore/runtimes/s07_travel_agent-27Y5YeBlWs-DEFAULT",
+          "aws.log.stream.names": "otel-rt-logs",
+          "deployment.environment.name": "bedrock-agentcore:default",
+          "cloud.resource_id": "arn:aws:bedrock-agentcore:us-east-1:404379475045:runtime/s07_travel_agent-27Y5YeBlWs/runtime-endpoint/DEFAULT:DEFAULT",
+          "cloud.platform": "aws_bedrock_agentcore",
+          "cloud.provider": "aws",
+          "cloud.region": "us-east-1",
+          "telemetry.auto.version": "0.24.0-aws",
+          "aws.local.service": "s07_travel_agent.DEFAULT",
+          "aws.service.type": "gen_ai_agent"
+        }
+      },
+      "scope": {
+        "name": "strands.telemetry.tracer"
+      },
+      "timeUnixNano": 1796795832760240317,
+      "observedTimeUnixNano": 1796795836514921897,
+      "severityNumber": 9,
+      "severityText": "",
+      "body": {
+        "input": {
+          "messages": [
+            {
+              "role": "tool",
+              "content": {
+                "role": "tool",
+                "content": "{\"origin\": \"New York\", \"destination\": \"London\"}",
+                "id": "tooluse_sTQQSacvb9X1RcGsbXUNq4"
+              }
+            }
+          ]
+        },
+        "output": {
+          "messages": [
+            {
+              "role": "assistant",
+              "content": {
+                "message": "[{\"text\": \"Flight AA100 departs JFK at 22:00, arrives LHR at 10:00+1. Duration: 7h. Price: $650.\"}]",
+                "id": "tooluse_sTQQSacvb9X1RcGsbXUNq4"
+              }
+            }
+          ]
+        }
+      },
+      "attributes": {
+        "event.name": "strands.telemetry.tracer",
+        "session.id": "f52ea114-5344-4e2f-8490-ef61f7eca1f8"
+      },
+      "flags": 1,
+      "traceId": "6b18edb57ef42c635b4c845a74f308c9",
+      "spanId": "d7678e16976607c0",
+      "eventName": "strands.telemetry.tracer"
+    },
+    {
+      "resource": {
+        "attributes": {
+          "deployment.environment.name": "bedrock-agentcore:default",
+          "aws.local.service": "s07_travel_agent.DEFAULT",
+          "service.name": "s07_travel_agent.DEFAULT",
+          "cloud.region": "us-east-1",
+          "aws.log.stream.names": "otel-rt-logs",
+          "telemetry.sdk.name": "opentelemetry",
+          "aws.service.type": "gen_ai_agent",
+          "telemetry.sdk.language": "python",
+          "cloud.provider": "aws",
+          "service.instance.id": "0ed2e3d1-6c6a-423b-a17e-995d6df0e539",
+          "cloud.resource_id": "arn:aws:bedrock-agentcore:us-east-1:404379475045:runtime/s07_travel_agent-27Y5YeBlWs/runtime-endpoint/DEFAULT:DEFAULT",
+          "aws.log.group.names": "/aws/bedrock-agentcore/runtimes/s07_travel_agent-27Y5YeBlWs-DEFAULT",
+          "telemetry.sdk.version": "1.45.2",
+          "cloud.platform": "aws_bedrock_agentcore",
+          "telemetry.auto.version": "0.24.0-aws"
+        }
+      },
+      "scope": {
+        "name": "strands.telemetry.tracer",
+        "version": ""
+      },
+      "traceId": "6b18edb57ef42c635b4c845a74f308c9",
+      "spanId": "d7678e16976607c0",
+      "parentSpanId": "b9ae535e13d57c9f",
+      "flags": 256,
+      "name": "execute_tool get_flight_info",
+      "kind": "INTERNAL",
+      "startTimeUnixNano": 1796795832759753342,
+      "endTimeUnixNano": 1796795832760240317,
+      "durationNano": 486975,
+      "attributes": {
+        "aws.local.service": "s07_travel_agent.DEFAULT",
+        "gen_ai.tool.status": "success",
+        "gen_ai.tool.call.id": "tooluse_sTQQSacvb9X1RcGsbXUNq4",
+        "gen_ai.tool.description": "Get flight information between two cities.",
+        "gen_ai.tool.json_schema": "{\"properties\": {\"origin\": {\"description\": \"Parameter origin\", \"type\": \"string\"}, \"destination\": {\"description\": \"Parameter destination\", \"type\": \"string\"}}, \"required\": [\"origin\", \"destination\"], \"type\": \"object\"}",
+        "aws.genai.span_kind": "TOOL",
+        "gen_ai.event.start_time": "2026-12-09T05:57:12.759779+00:00",
+        "aws.local.environment": "bedrock-agentcore:default",
+        "gen_ai.provider.name": "strands-agents",
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.event.end_time": "2026-12-09T05:57:12.760220+00:00",
+        "gen_ai.tool.name": "get_flight_info",
+        "PlatformType": "AWS::BedrockAgentCore",
+        "session.id": "f52ea114-5344-4e2f-8490-ef61f7eca1f8",
+        "gen_ai.system": "strands-agents"
+      },
+      "status": {
+        "code": "OK"
+      }
+    },
+    {
+      "resource": {
+        "attributes": {
+          "telemetry.sdk.language": "python",
+          "telemetry.sdk.name": "opentelemetry",
+          "telemetry.sdk.version": "1.45.2",
+          "service.instance.id": "0ed2e3d1-6c6a-423b-a17e-995d6df0e539",
+          "service.name": "s07_travel_agent.DEFAULT",
+          "aws.log.group.names": "/aws/bedrock-agentcore/runtimes/s07_travel_agent-27Y5YeBlWs-DEFAULT",
+          "aws.log.stream.names": "otel-rt-logs",
+          "deployment.environment.name": "bedrock-agentcore:default",
+          "cloud.resource_id": "arn:aws:bedrock-agentcore:us-east-1:404379475045:runtime/s07_travel_agent-27Y5YeBlWs/runtime-endpoint/DEFAULT:DEFAULT",
+          "cloud.platform": "aws_bedrock_agentcore",
+          "cloud.provider": "aws",
+          "cloud.region": "us-east-1",
+          "telemetry.auto.version": "0.24.0-aws",
+          "aws.local.service": "s07_travel_agent.DEFAULT",
+          "aws.service.type": "gen_ai_agent"
+        }
+      },
+      "scope": {
+        "name": "strands.telemetry.tracer"
+      },
+      "timeUnixNano": 1796795832758802595,
+      "observedTimeUnixNano": 1796795836514785130,
+      "severityNumber": 9,
+      "severityText": "",
+      "body": {
+        "input": {
+          "messages": [
+            {
+              "role": "system",
+              "content": {
+                "content": "[{\"text\": \"You are a helpful travel assistant. You can provide flight information, hotel recommendations, and weather forecasts for travel planning. Only answer questions related to travel \u2014 flights, hotels, and weather. For anything outside travel, politely decline and redirect to travel topics.\"}]"
+              }
+            },
+            {
+              "role": "user",
+              "content": {
+                "content": "[{\"text\": \"What flights are available from New York to London?\"}]"
+              }
+            }
+          ]
+        },
+        "output": {
+          "messages": [
+            {
+              "role": "assistant",
+              "content": {
+                "finish_reason": "tool_use",
+                "message": "[{\"text\": \"<thinking> The user wants to know the available flights from New York to London. To provide this information, I will use the \\\"get_flight_info\\\" tool and input the origin as \\\"New York\\\" and the destination as \\\"London\\\". </thinking>\\n\"}, {\"toolUse\": {\"toolUseId\": \"tooluse_sTQQSacvb9X1RcGsbXUNq4\", \"name\": \"get_flight_info\", \"input\": {\"origin\": \"New York\", \"destination\": \"London\"}}}]"
+              }
+            }
+          ]
+        }
+      },
+      "attributes": {
+        "event.name": "strands.telemetry.tracer",
+        "session.id": "f52ea114-5344-4e2f-8490-ef61f7eca1f8"
+      },
+      "flags": 1,
+      "traceId": "6b18edb57ef42c635b4c845a74f308c9",
+      "spanId": "9300f18966f71b03",
+      "eventName": "strands.telemetry.tracer"
+    },
+    {
+      "resource": {
+        "attributes": {
+          "deployment.environment.name": "bedrock-agentcore:default",
+          "aws.local.service": "s07_travel_agent.DEFAULT",
+          "service.name": "s07_travel_agent.DEFAULT",
+          "cloud.region": "us-east-1",
+          "aws.log.stream.names": "otel-rt-logs",
+          "telemetry.sdk.name": "opentelemetry",
+          "aws.service.type": "gen_ai_agent",
+          "telemetry.sdk.language": "python",
+          "cloud.provider": "aws",
+          "service.instance.id": "0ed2e3d1-6c6a-423b-a17e-995d6df0e539",
+          "cloud.resource_id": "arn:aws:bedrock-agentcore:us-east-1:404379475045:runtime/s07_travel_agent-27Y5YeBlWs/runtime-endpoint/DEFAULT:DEFAULT",
+          "aws.log.group.names": "/aws/bedrock-agentcore/runtimes/s07_travel_agent-27Y5YeBlWs-DEFAULT",
+          "telemetry.sdk.version": "1.45.2",
+          "cloud.platform": "aws_bedrock_agentcore",
+          "telemetry.auto.version": "0.24.0-aws"
+        }
+      },
+      "scope": {
+        "name": "strands.telemetry.tracer",
+        "version": ""
+      },
+      "traceId": "6b18edb57ef42c635b4c845a74f308c9",
+      "spanId": "9300f18966f71b03",
+      "parentSpanId": "b9ae535e13d57c9f",
+      "flags": 256,
+      "name": "chat",
+      "kind": "INTERNAL",
+      "startTimeUnixNano": 1796795831538016608,
+      "endTimeUnixNano": 1796795832758802595,
+      "durationNano": 1220785987,
+      "attributes": {
+        "aws.local.service": "s07_travel_agent.DEFAULT",
+        "gen_ai.usage.prompt_tokens": 609,
+        "gen_ai.usage.output_tokens": 76,
+        "gen_ai.server.request.duration": 529,
+        "gen_ai.usage.total_tokens": 685,
+        "gen_ai.usage.completion_tokens": 76,
+        "aws.genai.span_kind": "LLM",
+        "gen_ai.event.start_time": "2026-12-09T05:57:11.538034+00:00",
+        "gen_ai.server.time_to_first_token": 960,
+        "aws.local.environment": "bedrock-agentcore:default",
+        "gen_ai.provider.name": "strands-agents",
+        "gen_ai.operation.name": "chat",
+        "gen_ai.event.end_time": "2026-12-09T05:57:12.758764+00:00",
+        "gen_ai.usage.input_tokens": 609,
+        "aws.genai.token_count_total": 685,
+        "gen_ai.request.model": "amazon.nova-micro-v1:0",
+        "PlatformType": "AWS::BedrockAgentCore",
+        "session.id": "f52ea114-5344-4e2f-8490-ef61f7eca1f8",
+        "gen_ai.system": "strands-agents"
+      },
+      "status": {
+        "code": "OK"
+      }
+    },
+    {
+      "resource": {
+        "attributes": {
+          "deployment.environment.name": "bedrock-agentcore:default",
+          "aws.local.service": "s07_travel_agent.DEFAULT",
+          "service.name": "s07_travel_agent.DEFAULT",
+          "cloud.region": "us-east-1",
+          "aws.log.stream.names": "otel-rt-logs",
+          "telemetry.sdk.name": "opentelemetry",
+          "aws.service.type": "gen_ai_agent",
+          "telemetry.sdk.language": "python",
+          "cloud.provider": "aws",
+          "service.instance.id": "0ed2e3d1-6c6a-423b-a17e-995d6df0e539",
+          "cloud.resource_id": "arn:aws:bedrock-agentcore:us-east-1:404379475045:runtime/s07_travel_agent-27Y5YeBlWs/runtime-endpoint/DEFAULT:DEFAULT",
+          "aws.log.group.names": "/aws/bedrock-agentcore/runtimes/s07_travel_agent-27Y5YeBlWs-DEFAULT",
+          "telemetry.sdk.version": "1.45.2",
+          "cloud.platform": "aws_bedrock_agentcore",
+          "telemetry.auto.version": "0.24.0-aws"
+        }
+      },
+      "scope": {
+        "name": "strands.telemetry.tracer",
+        "version": ""
+      },
+      "traceId": "6b18edb57ef42c635b4c845a74f308c9",
+      "spanId": "b9ae535e13d57c9f",
+      "parentSpanId": "a366df396d27fd1c",
+      "flags": 256,
+      "name": "execute_event_loop_cycle",
+      "kind": "INTERNAL",
+      "startTimeUnixNano": 1796795831537592012,
+      "endTimeUnixNano": 1796795832761067370,
+      "durationNano": 1223475358,
+      "attributes": {
+        "aws.local.service": "s07_travel_agent.DEFAULT",
+        "gen_ai.operation.name": "execute_event_loop_cycle",
+        "gen_ai.event.end_time": "2026-12-09T05:57:12.761053+00:00",
+        "event_loop.cycle_id": "cc9515a3-397e-4834-b3e3-ec1c24185862",
+        "gen_ai.event.start_time": "2026-12-09T05:57:11.537612+00:00",
+        "PlatformType": "AWS::BedrockAgentCore",
+        "session.id": "f52ea114-5344-4e2f-8490-ef61f7eca1f8",
+        "gen_ai.system": "strands-agents",
+        "aws.local.environment": "bedrock-agentcore:default",
+        "gen_ai.provider.name": "strands-agents"
+      },
+      "status": {
+        "code": "OK"
+      }
+    },
+    {
+      "resource": {
+        "attributes": {
+          "deployment.environment.name": "bedrock-agentcore:default",
+          "aws.local.service": "s07_travel_agent.DEFAULT",
+          "service.name": "s07_travel_agent.DEFAULT",
+          "cloud.region": "us-east-1",
+          "aws.log.stream.names": "otel-rt-logs",
+          "telemetry.sdk.name": "opentelemetry",
+          "aws.service.type": "gen_ai_agent",
+          "telemetry.sdk.language": "python",
+          "cloud.provider": "aws",
+          "service.instance.id": "0ed2e3d1-6c6a-423b-a17e-995d6df0e539",
+          "cloud.resource_id": "arn:aws:bedrock-agentcore:us-east-1:404379475045:runtime/s07_travel_agent-27Y5YeBlWs/runtime-endpoint/DEFAULT:DEFAULT",
+          "aws.log.group.names": "/aws/bedrock-agentcore/runtimes/s07_travel_agent-27Y5YeBlWs-DEFAULT",
+          "telemetry.sdk.version": "1.45.2",
+          "cloud.platform": "aws_bedrock_agentcore",
+          "telemetry.auto.version": "0.24.0-aws"
+        }
+      },
+      "scope": {
+        "name": "strands.telemetry.tracer",
+        "version": ""
+      },
+      "traceId": "6b18edb57ef42c635b4c845a74f308c9",
+      "spanId": "a366df396d27fd1c",
+      "parentSpanId": "5f7e7b7f93142a2e",
+      "flags": 256,
+      "name": "invoke_agent Strands Agents",
+      "kind": "INTERNAL",
+      "startTimeUnixNano": 1796795831536708348,
+      "endTimeUnixNano": 1796795833337472158,
+      "durationNano": 1800763810,
+      "attributes": {
+        "aws.local.service": "s07_travel_agent.DEFAULT",
+        "gen_ai.usage.prompt_tokens": 1363,
+        "gen_ai.usage.output_tokens": 177,
+        "gen_ai.usage.cache_write_input_tokens": 0,
+        "gen_ai.agent.name": "Strands Agents",
+        "gen_ai.usage.total_tokens": 1540,
+        "gen_ai.usage.completion_tokens": 177,
+        "aws.genai.span_kind": "AGENT",
+        "gen_ai.event.start_time": "2026-12-09T05:57:11.536736+00:00",
+        "aws.local.environment": "bedrock-agentcore:default",
+        "gen_ai.provider.name": "strands-agents",
+        "gen_ai.operation.name": "invoke_agent",
+        "gen_ai.event.end_time": "2026-12-09T05:57:13.337450+00:00",
+        "gen_ai.usage.input_tokens": 1363,
+        "aws.genai.token_count_total": 1540,
+        "gen_ai.request.model": "amazon.nova-micro-v1:0",
+        "gen_ai.usage.cache_read_input_tokens": 0,
+        "gen_ai.agent.tools": "[\"get_flight_info\", \"get_hotel_recommendations\", \"get_weather_forecast\"]",
+        "PlatformType": "AWS::BedrockAgentCore",
+        "gen_ai.usage.cache_creation.input_tokens": 0,
+        "session.id": "f52ea114-5344-4e2f-8490-ef61f7eca1f8",
+        "gen_ai.system": "strands-agents",
+        "gen_ai.usage.cache_read.input_tokens": 0
+      },
+      "status": {
+        "code": "OK"
+      }
+    }
+  ]
+}

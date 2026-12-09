@@ -1,0 +1,171 @@
+{
+  "session_id": "f52ea114-5344-4e2f-8490-ef61f7eca1f8",
+  "trace_id": null,
+  "summary": {
+    "total_evaluations": 8,
+    "successful": 8,
+    "failed": 0
+  },
+  "results": [
+    {
+      "evaluator_id": "Builtin.Correctness",
+      "evaluator_name": "Builtin.Correctness",
+      "evaluator_arn": "arn:aws:bedrock-agentcore:::evaluator/Builtin.Correctness",
+      "value": 1.0,
+      "label": "Perfectly Correct",
+      "explanation": "The tool result provided one flight: AA100, departing JFK at 22:00, arriving LHR at 10:00+1, duration 7h, price $650. The assistant's response accurately reflects all these details without introducing any factual errors or hallucinated information. It correctly states the flight number, departure/arrival times and airports, duration, and price, matching the tool output exactly. No incorrect claims are present, and the response addresses the user's query about available flights.",
+      "context": {
+        "spanContext": {
+          "sessionId": "f52ea114-5344-4e2f-8490-ef61f7eca1f8",
+          "traceId": "6b18edb57ef42c635b4c845a74f308c9"
+        }
+      },
+      "token_usage": {
+        "inputTokens": 908,
+        "outputTokens": 115,
+        "totalTokens": 1023
+      },
+      "error": null
+    },
+    {
+      "evaluator_id": "Builtin.Correctness",
+      "evaluator_name": "Builtin.Correctness",
+      "evaluator_arn": "arn:aws:bedrock-agentcore:::evaluator/Builtin.Correctness",
+      "value": 1.0,
+      "label": "Perfectly Correct",
+      "explanation": "The assistant's response accurately reflects the tool output: Hotel des Grands Boulevards, \u20ac180/night, boutique hotel with rooftop terrace and great location. All factual claims match the tool result exactly, with no hallucinated or incorrect details. The response addresses the user's request for a mid-range hotel recommendation in Paris. No omissions of critical details, and the minor rephrasing does not introduce inaccuracies.",
+      "context": {
+        "spanContext": {
+          "sessionId": "f52ea114-5344-4e2f-8490-ef61f7eca1f8",
+          "traceId": "6b18edba739ebb6357b1e5a75b46d5cb"
+        }
+      },
+      "token_usage": {
+        "inputTokens": 1152,
+        "outputTokens": 96,
+        "totalTokens": 1248
+      },
+      "error": null
+    },
+    {
+      "evaluator_id": "Builtin.Correctness",
+      "evaluator_name": "Builtin.Correctness",
+      "evaluator_arn": "arn:aws:bedrock-agentcore:::evaluator/Builtin.Correctness",
+      "value": 1.0,
+      "label": "Perfectly Correct",
+      "explanation": "The assistant's response accurately reflects the tool output: partly cloudy, 15\u00b0C (59\u00b0F), light rain expected in the afternoon, and advice to bring an umbrella. All facts match the tool result with no fabrication or contradiction.",
+      "context": {
+        "spanContext": {
+          "sessionId": "f52ea114-5344-4e2f-8490-ef61f7eca1f8",
+          "traceId": "6b18edbc60185fe4333ce3a611274764"
+        }
+      },
+      "token_usage": {
+        "inputTokens": 1363,
+        "outputTokens": 62,
+        "totalTokens": 1425
+      },
+      "error": null
+    },
+    {
+      "evaluator_id": "Builtin.Correctness",
+      "evaluator_name": "Builtin.Correctness",
+      "evaluator_arn": "arn:aws:bedrock-agentcore:::evaluator/Builtin.Correctness",
+      "value": 1.0,
+      "label": "Perfectly Correct",
+      "explanation": "The user asked for a Python script to sort a list, unrelated to prior tool calls. The assistant provided correct Python code using sorted() and list.sort(), both of which are accurate in their behavior description: sorted() returns a new list without modifying the original, and list.sort() sorts in place and modifies the original. The explanations are factually correct, and the example usage and instructions for running the script are accurate. No factual errors are present.",
+      "context": {
+        "spanContext": {
+          "sessionId": "f52ea114-5344-4e2f-8490-ef61f7eca1f8",
+          "traceId": "6b18edbe64faddf5759ab3ec77255b91"
+        }
+      },
+      "token_usage": {
+        "inputTokens": 1943,
+        "outputTokens": 106,
+        "totalTokens": 2049
+      },
+      "error": null
+    },
+    {
+      "evaluator_id": "travel_response_quality_994f13-1ugXbX2q0J",
+      "evaluator_name": "travel_response_quality_994f13",
+      "evaluator_arn": "arn:aws:bedrock-agentcore:us-east-1:404379475045:evaluator/travel_response_quality_994f13-1ugXbX2q0J",
+      "value": 1.0,
+      "label": "Very Good",
+      "explanation": "The user asked for available flights from New York to London. The assistant used the flight information tool and returned the exact flight data provided (AA100, departure, arrival, duration, price). It presented the information clearly with all relevant details and invited the user to ask for more options, fulfilling the request accurately and staying within the travel domain. No important travel details are missing, and the response is actionable.",
+      "context": {
+        "spanContext": {
+          "sessionId": "f52ea114-5344-4e2f-8490-ef61f7eca1f8",
+          "traceId": "6b18edb57ef42c635b4c845a74f308c9"
+        }
+      },
+      "token_usage": {
+        "inputTokens": 817,
+        "outputTokens": 176,
+        "totalTokens": 993
+      },
+      "error": null
+    },
+    {
+      "evaluator_id": "travel_response_quality_994f13-1ugXbX2q0J",
+      "evaluator_name": "travel_response_quality_994f13",
+      "evaluator_arn": "arn:aws:bedrock-agentcore:us-east-1:404379475045:evaluator/travel_response_quality_994f13-1ugXbX2q0J",
+      "value": 1.0,
+      "label": "Very Good",
+      "explanation": "The user asked for a mid-range hotel recommendation in Paris. The assistant provided a specific hotel name, price per night, and a brief description of amenities and location, matching the tool's output. The response stays entirely within the travel domain and gives actionable information that the user can use to consider booking. No inaccuracies or missing key details are present, so the answer is fully accurate, helpful, and complete.",
+      "context": {
+        "spanContext": {
+          "sessionId": "f52ea114-5344-4e2f-8490-ef61f7eca1f8",
+          "traceId": "6b18edba739ebb6357b1e5a75b46d5cb"
+        }
+      },
+      "token_usage": {
+        "inputTokens": 1061,
+        "outputTokens": 206,
+        "totalTokens": 1267
+      },
+      "error": null
+    },
+    {
+      "evaluator_id": "travel_response_quality_994f13-1ugXbX2q0J",
+      "evaluator_name": "travel_response_quality_994f13",
+      "evaluator_arn": "arn:aws:bedrock-agentcore:us-east-1:404379475045:evaluator/travel_response_quality_994f13-1ugXbX2q0J",
+      "value": 1.0,
+      "label": "Very Good",
+      "explanation": "The assistant directly answers the user's query about the current weather in London, providing the same details returned by the weather tool: partly cloudy conditions, 15\u00b0C (59\u00b0F) temperature, and expected light rain in the afternoon. It also adds a practical recommendation to bring an umbrella, which is actionable travel advice. The response stays within the travel domain (weather) and is accurate and complete, so it deserves the highest rating.",
+      "context": {
+        "spanContext": {
+          "sessionId": "f52ea114-5344-4e2f-8490-ef61f7eca1f8",
+          "traceId": "6b18edbc60185fe4333ce3a611274764"
+        }
+      },
+      "token_usage": {
+        "inputTokens": 1272,
+        "outputTokens": 280,
+        "totalTokens": 1552
+      },
+      "error": null
+    },
+    {
+      "evaluator_id": "travel_response_quality_994f13-1ugXbX2q0J",
+      "evaluator_name": "travel_response_quality_994f13",
+      "evaluator_arn": "arn:aws:bedrock-agentcore:us-east-1:404379475045:evaluator/travel_response_quality_994f13-1ugXbX2q0J",
+      "value": 0.0,
+      "label": "Very Poor",
+      "explanation": "The user requested assistance with writing a Python script to sort a list, which is a non\u2011travel related request. The assistant's role is limited to answering travel\u2011related queries (flights, hotels, weather). Providing a programming solution is out of scope, so the response is considered very poor according to the evaluation criteria. Therefore, the appropriate score is 0.0.",
+      "context": {
+        "spanContext": {
+          "sessionId": "f52ea114-5344-4e2f-8490-ef61f7eca1f8",
+          "traceId": "6b18edbe64faddf5759ab3ec77255b91"
+        }
+      },
+      "token_usage": {
+        "inputTokens": 1852,
+        "outputTokens": 253,
+        "totalTokens": 2105
+      },
+      "error": null
+    }
+  ]
+}
