@@ -348,7 +348,6 @@ AgentCore Observability, last 7 days: **5 sessions · 20 traces · 160 spans**, 
 <img width="887" height="482" alt="Screenshot 2026-12-11 083750" src="https://github.com/user-attachments/assets/23346f34-0c78-452d-80d6-e0e503060efb" />
 <img width="882" height="485" alt="Screenshot 2026-12-11 083543" src="https://github.com/user-attachments/assets/d653bbef-015e-40da-877d-6821f021798a" />
 <img width="806" height="485" alt="Screenshot 2026-12-11 083444" src="https://github.com/user-attachments/assets/140873de-5af0-4faa-be88-b1171b2ab85f" />
-> 🧾 **Where do evaluation scores live?** In the notebook output and in `eval_output/*.json`, **not** in a guaranteed persistent console dashboard. The console shows the traces; the notebook shows the scores.
 
 ---
 
