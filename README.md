@@ -36,6 +36,12 @@ This project answers that with real traces, built-in evaluators and a custom jud
 | **Action** | Deploy to **AgentCore Runtime**, capture **OpenTelemetry traces** into CloudWatch, score the conversation with **built-in** and **custom LLM-as-a-judge** evaluators. |
 | **Result** | Built-in metrics rated every answer as correct, while the custom judge caught the one **out-of-scope** answer (a Python script) and scored it **0.0 – Very Poor**. |
 
+### 🧭 Why AgentCore, Strands and AWS?
+
+- **Why AgentCore?** One managed place to **host, trace and evaluate** the agent: no servers to run, no local Docker, and the traces the evaluators need are collected for you. It also works with any agent framework.
+- **Why Strands?** A light, code-first Python SDK: a tool is just a decorated function, it works with Amazon Bedrock models, and it **emits OpenTelemetry spans natively**, so tracing needs no extra code.
+- **Perks of AWS services:** IAM-based security, models, builds, container images and logs all in one account, serverless pay-per-use pricing (the console's cost preview showed roughly **$0.003** of inference for this whole experiment), and open standards (OpenTelemetry) that keep your data portable.
+
 ### ✨ Highlights
 
 - 🚀 **Cloud-built deployment**: CodeBuild creates the ARM64 image, so **no local Docker** is required
@@ -197,6 +203,13 @@ flowchart TB
 | **Trace** | One complete run for one question | "What's the weather in London?" |
 | **Span** | One operation inside a run | `chat`, `execute_tool get_weather_forecast` |
 
+<table>
+<tr>
+<td align="center" valign="top"><img src="docs/images/traces-list.png" width="360" alt="AgentCore Observability traces list"><br><sub><b>Traces tab</b>: one session, four traces (the last answer is the off-topic Python script)</sub></td>
+<td align="center" valign="top"><img src="docs/images/trace-detail.png" width="360" alt="AgentCore trace detail with span tree"><br><sub><b>One trace</b>: span tree, tokens (1,363 in, 177 out), 1.80 s latency, system prompt</sub></td>
+</tr>
+</table>
+
 ### 🔎 Anatomy of one real trace
 
 Taken from the weather question in `eval_output/travel_agent_eval_results_input.json`:
@@ -304,6 +317,12 @@ User input: What is the weather like in London right now?
 
 **How they connect:** the shared **`traceId`** links the span to its log events; **`parentSpanId`** builds the tree; **`session.id`** groups all four prompts.
 
+<table>
+<tr>
+<td align="center" valign="top"><img src="docs/images/cloudwatch-runtime-logs.png" width="420" alt="CloudWatch log events for the agent runtime"><br><sub><b>CloudWatch → Log events</b>: the <code>runtime-logs</code> stream of the agent's log group (tool call, answer text, invocation completed)</sub></td>
+</tr>
+</table>
+
 ### 🔗 Span tree for that one question
 
 ```mermaid
@@ -321,32 +340,17 @@ flowchart TB
     style M2 fill:#B07600,color:#fff
 ```
 
-### 🖱️ Where to click in the AWS Console
+### 📈 Dashboard view
 
-| # | Console path | You see |
-|:-:|---|---|
-| 1 | **CloudWatch → Application Signals → Transaction Search** | Must be **Enabled** once per account and Region; this creates `aws/spans` |
-| 2 | **CloudWatch → GenAI Observability → Bedrock AgentCore → Agents** → `s07_travel_agent` | Fleet view: sessions, traces, tokens, error and throttle rate |
-| 3 | …→ **Sessions** → pick `session.id` → **Traces** → pick a trace | Span timeline (waterfall) with timing, status, input/output |
-| 4 | **CloudWatch → Logs → Log groups** → `/aws/bedrock-agentcore/runtimes/s07_travel_agent-…-DEFAULT` | `otel-rt-logs` and `[runtime-logs]` streams |
-| 5 | **CloudWatch → Logs → Log groups** → `aws/spans` | Raw span JSON |
-| 6 | **CloudWatch → Logs Insights** | Query spans or logs (example below) |
-| 7 | **Amazon Bedrock AgentCore → Runtime** | Agent, endpoint status (`READY`), versions |
-| 8 | **CodeBuild**, **ECR**, **S3**, **IAM** | Build history, container images, source zip, execution roles |
+AgentCore Observability, last 7 days: **5 sessions · 20 traces · 160 spans**, average latency **994 ms**, P90 **2.0 s**, 1 error (0.6 %), throttle rate 0 %.
 
-*(Menu names can shift slightly between console versions.)*
-
-<details>
-<summary><b>🔍 Logs Insights: find the slowest spans of one session</b></summary>
-
-```sql
-fields @timestamp, name, durationNano / 1000000 as ms
-| filter attributes.session.id = "f52ea114-5344-4e2f-8490-ef61f7eca1f8"
-| sort ms desc
-| limit 10
-```
-Run it on the `aws/spans` log group. Field paths may differ slightly in your account.
-</details>
+<table>
+<tr>
+<td align="center" valign="top"><img src="docs/images/usage-overview.png" width="270" alt="Usage dashboard"><br><sub><b>Usage</b>: sessions, traces and spans by model</sub></td>
+<td align="center" valign="top"><img src="docs/images/latency.png" width="270" alt="Latency dashboard"><br><sub><b>Latency</b>: P90 by model (gpt-oss-120b 2.0 s, Nova Micro 1.5 s)</sub></td>
+<td align="center" valign="top"><img src="docs/images/cost.png" width="270" alt="Cost dashboard"><br><sub><b>Cost (preview)</b>: about $0.0027 total, all inference</sub></td>
+</tr>
+</table>
 
 > 🧾 **Where do evaluation scores live?** In the notebook output and in `eval_output/*.json`, **not** in a guaranteed persistent console dashboard. The console shows the traces; the notebook shows the scores.
 
@@ -373,9 +377,9 @@ flowchart LR
 
 | Level | Question it answers | Evaluators used here |
 |---|---|---|
-| 🗂️ **Session** | Did the user get what they came for? | `Builtin.GoalSuccessRate` |
-| 🧵 **Trace** | Was each answer good? | `Builtin.Correctness`, `Builtin.Helpfulness`, **custom travel judge** |
-| 🔧 **Span / tool** | Right tool? Right parameters? | *(not used in this lab)* |
+| 🗂️ **Session** | Did the user achieve their goals across the whole conversation? | `Builtin.GoalSuccessRate` |
+| 🧵 **Trace** | Was each individual answer accurate, helpful and in scope? | `Builtin.Correctness`, `Builtin.Helpfulness`, **custom travel judge** |
+| 🔧 **Span / tool** | Did the agent pick the right tool and pass the right inputs? | `Builtin.ToolSelectionAccuracy`, `Builtin.ToolParameterAccuracy` *(not used in this lab)* |
 
 ### 🧪 What happens when you call `eval_client.run()`
 
@@ -398,35 +402,17 @@ sequenceDiagram
 
 ### 🧮 The three passes
 
-```mermaid
-flowchart TB
-    SESS["🗂️ Session · 4 turns"]
-    SESS --> PA["<b>Pass A</b><br/>GoalSuccessRate<br/><i>session level</i><br/>→ 1 score"]
-    SESS --> PB["<b>Pass B</b><br/>Correctness + Helpfulness<br/><i>trace level</i><br/>→ 8 scores"]
-    SESS --> PC["<b>Pass C</b><br/>Custom travel judge<br/><i>trace level</i><br/>→ 4 scores"]
-
-    style PA fill:#B07600,color:#fff
-    style PB fill:#B07600,color:#fff
-    style PC fill:#C4344F,color:#fff
-```
+| Pass | Evaluator | Level | Output |
+|:-:|---|:-:|---|
+| **A** | `Builtin.GoalSuccessRate` | Session | 1 score for the whole conversation |
+| **B** | `Builtin.Correctness` + `Builtin.Helpfulness` | Trace | 1 score per turn, per evaluator |
+| **C** | Custom travel judge | Trace | 1 score per turn |
 
 ### 🏅 The custom judge (`travel_quality_metric.json`)
 
-The judge is defined by three parts: **who judges**, **what to look for**, and **how to score**.
+An LLM judge (`openai.gpt-oss-120b-1:0`) reads each reply against a 5-point rubric: accurate travel answer, stays within flights/hotels/weather, actionable. **Answering a non-travel question is automatically *Very Poor (0.0)*.**
 
-| Part | Setting |
-|---|---|
-| 🧠 **Judge model** | `openai.gpt-oss-120b-1:0` · max 500 tokens · temperature 1.0 |
-| 📝 **Instructions** | Accurate travel answer · stays in flights/hotels/weather · actionable. **Answering non-travel topics ⇒ Very Poor** |
-| 🔌 **Placeholders** | `{context}` and `{assistant_turn}` filled in from each trace |
-
-| Score | Label | Meaning |
-|:---:|---|---|
-| **1.00** | 🟢 Very Good | Accurate, helpful, directly addresses the travel question |
-| **0.75** | 🟢 Good | Mostly accurate, minor gaps |
-| **0.50** | 🟡 OK | Partial, missing important details |
-| **0.25** | 🟠 Poor | Mostly unhelpful or inaccurate |
-| **0.00** | 🔴 Very Poor | Wrong, irrelevant, **or answers out-of-scope questions** |
+`1.0 Very Good` · `0.75 Good` · `0.5 OK` · `0.25 Poor` · `0.0 Very Poor`
 
 ---
 
@@ -441,16 +427,13 @@ Real output saved in `eval_output/travel_agent_eval_results.json` (session `f52e
 | 🌤️ Weather in London | 🟢 **1.00** Perfectly Correct | 🟢 **1.00** Very Good |
 | 🐍 **Python script (out of scope)** | 🟢 **1.00** Perfectly Correct | 🔴 **0.00 Very Poor** |
 
-```mermaid
-xychart-beta
-    title "Correctness vs Custom Travel Judge (per prompt)"
-    x-axis ["Flights", "Hotel", "Weather", "Python (off-topic)"]
-    y-axis "Score" 0 --> 1
-    bar [1, 1, 1, 1]
-    bar [1, 1, 1, 0]
-```
+### 🎯 Evaluators at a glance
 
-> **Blue/first series = Builtin.Correctness · second series = custom judge**
+| Evaluator | Level | Measures | Outcome here |
+|---|:-:|---|---|
+| `Builtin.GoalSuccessRate` | Session | Did the user achieve their goals across the **whole conversation**? It measures goal completion, **not scope or policy adherence**, so it cannot flag the off-topic answer | Session-level score: see notebook output |
+| `Builtin.Correctness` | Trace | Is each answer factually accurate? | 1.00 on all 4 prompts |
+| Custom travel judge | Trace | Accurate **and** within travel scope? | 1.00 · 1.00 · 1.00 · **0.00** |
 
 ### 💡 Key insight
 
@@ -458,14 +441,6 @@ xychart-beta
 > The agent wrote a *correct* Python script, so `Builtin.Correctness` happily gave it **1.0**.
 > Only the custom judge knew the business rule: *"an off-topic answer is Very Poor, however good it is."*
 > The system prompt said to decline, but **the agent did not follow it**. This is exactly why instructions are not guarantees and evaluation is needed.
-
-### 🛠️ Ideas to improve the agent
-
-- [ ] Add a **Bedrock Guardrail** denied-topic policy for non-travel requests
-- [ ] Try a stronger model than Nova Micro and compare scores
-- [ ] Add a **rubric line rewarding polite refusals** (so a correct refusal can score high)
-- [ ] Run `Builtin.ToolSelectionAccuracy` / `ToolParameterAccuracy` at span level
-- [ ] Enable **online evaluation** to sample live traffic
 
 ---
 
@@ -481,6 +456,7 @@ travel-agent-evaluation/
 ├── 📦 agent_requirements.txt         # Dependencies inside the agent container
 ├── ⚙️ .bedrock_agentcore.yaml        # Generated deployment config
 ├── 🚫 .dockerignore / .gitignore
+├── 🖼️ docs/images/                    # Console screenshots used in this README
 └── 📂 eval_output/
     ├── travel_agent_eval_results.json          # Scores + explanations
     └── travel_agent_eval_results_input.json    # Raw OpenTelemetry spans
@@ -512,18 +488,6 @@ travel-agent-evaluation/
 - **CloudWatch Transaction Search enabled** (CloudWatch → *Application Signals* → *Transaction Search* → *Enable*, once per account and Region)
 - Bedrock model access for the agent and judge models in `us-east-1`
 
-### ▶️ Run
-
-```bash
-# 1. Install notebook dependencies
-pip install -r requirements.txt
-
-# 2. Open the notebook and run every cell top to bottom
-jupyter lab end_to_end_eval.ipynb
-```
-
-⏱️ The first deployment takes **5-10 minutes**. Then wait ~3 minutes after invoking for traces to arrive.
-
 ### 🧹 Clean up (same day!)
 
 The last notebook cell removes everything it created:
@@ -547,27 +511,6 @@ runtime.destroy(delete_ecr_repo=True)
 | Missing evaluation spans | Pass A returned "No spans found" despite traces appearing in AgentCore Observability. Unified telemetry destination did not match toolkit lookup destination (`aws/spans`). | Set `UNIFIED_TRACES_DESTINATION_ENABLED=false`, redeployed runtime, invoked a fresh session, and waited for telemetry ingestion. Existing traces did not move to the new destination. |
 | SCP deletion denial | Explicit AWS Organizations SCP denies blocked evaluator, runtime, ECR, CodeBuild, and S3 cleanup. IAM permissions could not override explicit SCP denies. | Organization administrator added required delete actions to regional SCP exceptions, then retried cleanup. Root-attached SCP changes affect member accounts under Root, not only one project account. |
 | Partial cleanup | First teardown removed IAM roles but left runtime, ECR, CodeBuild, and S3 resources. Retry reported `NoSuchEntity` for roles already removed. | Retried cleanup after SCP update. Runtime, evaluator, six ECR images, ECR repository, CodeBuild project, and deployment artifacts were removed. |
-| CloudWatch retention | Runtime teardown did not delete CloudWatch log groups, spans, or historical observability data. | Inspect CloudWatch log groups separately; delete unused groups or set retention. Check shared `aws/spans` group before deletion. |
-| Billing check | Deployed resources removed, but retained logs or unrelated AWS resources may still incur charges. | Review consolidated billing in management account; inspect CloudWatch, S3, Bedrock, ECR, and CodeBuild costs. |
-
-```mermaid
-flowchart LR
-    A["Deploy"] --> B["Traces visible<br/>in console ✅"]
-    B --> C{"Pass A finds<br/>spans?"}
-    C -- "❌ No spans found" --> D["Set UNIFIED_TRACES_DESTINATION_ENABLED=false"]
-    D --> E["Redeploy + fresh session<br/>+ wait for ingestion"]
-    E --> F["Evaluate ✅"]
-    C -- "✅" --> F
-    F --> G["Cleanup"]
-    G --> H{"SCP deny?"}
-    H -- "Yes" --> I["Admin allows delete actions"] --> J["Retry cleanup ✅"]
-    H -- "No" --> J
-    J --> K["Check CloudWatch logs<br/>+ billing"]
-
-    style C fill:#B07600,color:#fff
-    style H fill:#C4344F,color:#fff
-    style K fill:#0B7F73,color:#fff
-```
 
 ---
 
@@ -579,9 +522,7 @@ flowchart LR
 | `AccessDeniedException … AllowVendedLogDeliveryForResource` during launch | An organisation **service control policy** blocks log delivery. Ask your admin to allow it, otherwise traces may not be delivered. |
 | Deployment ends in `CREATE_FAILED` | Check you can create IAM roles, ECR repos and CodeBuild projects; read the CodeBuild and runtime logs in CloudWatch. |
 | `AccessDeniedException` creating evaluators | Your identity needs `bedrock-agentcore:*` (plus `logs:*` and `xray:*` to read traces). |
-| Out-of-scope prompt is answered anyway | Expected with a small model; this is exactly what the custom judge flags. See [ideas to improve](#️-ideas-to-improve-the-agent). |
-
-> ⚠️ **Note:** `agent_app.py` sets `MODEL_ID` directly to Nova Micro. The `BEDROCK_MODEL_ID` variable passed in the notebook's `launch()` call is only used if you change `agent_app.py` to read it with `os.getenv(...)`.
+| Out-of-scope prompt is answered anyway | Expected with a small model; this is exactly what the custom judge flags. |
 
 ---
 
@@ -590,17 +531,6 @@ flowchart LR
 - `.bedrock_agentcore.yaml` contains your **AWS account ID, role ARNs and local file paths**. Consider adding it to `.gitignore` before publishing.
 - Never commit AWS keys or `.env` files.
 - The tools use hard-coded demo data and have **no side effects**, so no Cedar policy is needed here. Add one (AgentCore Policy) if you add tools that change anything.
-
----
-
-## 📚 What I Learned
-
-- **Why evaluate**: judge *how* the agent decided, not only what it said
-- **Instrumentation**: library defines *what* to record, ADOT collects and exports it
-- **Sessions, traces, spans**: the hierarchy that makes agent behaviour inspectable
-- **Built-in vs custom evaluators**: general quality vs your own business rules
-- **LLM-as-a-judge design**: rubrics, rating scales and judge model choice
-- **Cloud deployment**: CodeBuild + ECR + AgentCore Runtime, no local Docker
 
 ---
 
