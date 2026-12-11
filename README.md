@@ -1,5 +1,3 @@
-<div align="center">
-
 # ✈️ Travel Agent Evaluation on AWS AgentCore
 
 ### Deploy a Strands agent · Trace it with OpenTelemetry · Judge it with LLM-as-a-Judge
@@ -344,14 +342,12 @@ flowchart TB
 
 AgentCore Observability, last 7 days: **5 sessions · 20 traces · 160 spans**, average latency **994 ms**, P90 **2.0 s**, 1 error (0.6 %), throttle rate 0 %.
 
-<table>
-<tr>
-<td align="center" valign="top"><img src="docs/images/usage-overview.png" width="270" alt="Usage dashboard"><br><sub><b>Usage</b>: sessions, traces and spans by model</sub></td>
-<td align="center" valign="top"><img src="docs/images/latency.png" width="270" alt="Latency dashboard"><br><sub><b>Latency</b>: P90 by model (gpt-oss-120b 2.0 s, Nova Micro 1.5 s)</sub></td>
-<td align="center" valign="top"><img src="docs/images/cost.png" width="270" alt="Cost dashboard"><br><sub><b>Cost (preview)</b>: about $0.0027 total, all inference</sub></td>
-</tr>
-</table>
-
+<img width="731" height="449" alt="Screenshot 2026-12-11 083910" src="https://github.com/user-attachments/assets/0fe9fb8b-bf18-42ec-99fb-0b029d87ab48" />
+<div align="center">
+<img width="734" height="447" alt="Screenshot 2026-12-11 083828" src="https://github.com/user-attachments/assets/c69840ca-e380-40cd-bfb2-8b1ca9518bf8" />
+<img width="887" height="482" alt="Screenshot 2026-12-11 083750" src="https://github.com/user-attachments/assets/23346f34-0c78-452d-80d6-e0e503060efb" />
+<img width="882" height="485" alt="Screenshot 2026-12-11 083543" src="https://github.com/user-attachments/assets/d653bbef-015e-40da-877d-6821f021798a" />
+<img width="806" height="485" alt="Screenshot 2026-12-11 083444" src="https://github.com/user-attachments/assets/140873de-5af0-4faa-be88-b1171b2ab85f" />
 > 🧾 **Where do evaluation scores live?** In the notebook output and in `eval_output/*.json`, **not** in a guaranteed persistent console dashboard. The console shows the traces; the notebook shows the scores.
 
 ---
